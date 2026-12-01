@@ -40,6 +40,9 @@ export type SessionInfo = {
   notes?: string;
 };
 
+/** Side-to-side miss per shot, in yards. Negative = left of the target line, positive = right. */
+export type Side = { date: string; club: string; shot: number; sideCarry: number | null; sideTotal: number | null };
+
 export type Goal = {
   id: string;
   club: string;
@@ -49,8 +52,9 @@ export type Goal = {
   note?: string;
 };
 
-// Fixed order, one color per club, validated for color-blind separation on the dark surface.
-const CLUB_COLORS = ["#338ced", "#e76624", "#00a888", "#d28e05", "#e24d8b", "#0aac23", "#9887ef"];
+// One color per club, in fixed order. The hex values live in globals.css as --c0..--c6 so each theme can
+// carry a palette validated against its own surface.
+const CLUB_COLORS = ["var(--c0)", "var(--c1)", "var(--c2)", "var(--c3)", "var(--c4)", "var(--c5)", "var(--c6)"];
 
 const root = process.cwd();
 const read = (rel: string) => fs.readFileSync(path.join(/*turbopackIgnore: true*/ root, rel), "utf8");
@@ -95,10 +99,16 @@ function load() {
     fromTarget: num(r.from_target_yds),
   }));
 
+  const sides: Side[] = fs.existsSync(path.join(/*turbopackIgnore: true*/ root, "data/dispersion.csv"))
+    ? parseCsv(read("data/dispersion.csv")).map((r) => ({
+        date: r.date, club: r.club, shot: Number(r.shot), sideCarry: num(r.side_carry_yds), sideTotal: num(r.side_total_yds),
+      }))
+    : [];
+
   const sessions: Record<string, SessionInfo> = JSON.parse(read("data/sessions.json"));
   const goals: Goal[] = JSON.parse(read("data/goals.json"));
   const dates = [...new Set(shots.map((s) => s.date))].sort();
-  return { clubs, shots, summaries, sessions, goals, dates };
+  return { clubs, shots, summaries, sessions, goals, dates, sides };
 }
 
 export function getData() {
@@ -137,4 +147,16 @@ export function allDispersion(): { date: string; slug: string; src: string }[] {
     }
   }
   return out;
+}
+
+/** Shots for one club and day, joined with their side-to-side miss (for the dispersion map). */
+export function mapShots(date: string, clubId: string) {
+  const { shots, sides } = getData();
+  return shots
+    .filter((s) => s.date === date && s.club === clubId)
+    .sort((a, b) => a.shot - b.shot)
+    .map((s) => {
+      const d = sides.find((x) => x.date === date && x.club === clubId && x.shot === s.shot);
+      return { n: s.shot, carry: s.carry, total: s.total, sideCarry: d?.sideCarry ?? null, sideTotal: d?.sideTotal ?? null };
+    });
 }

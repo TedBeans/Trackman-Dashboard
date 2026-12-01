@@ -2,10 +2,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import ShotBars from "@/components/ShotBars";
 import TrendPanel from "@/components/TrendPanel";
-import { getData, getDispersion } from "@/lib/data";
+import { getData, mapShots } from "@/lib/data";
+import DispersionMap from "@/components/DispersionMap";
 import { clubStats, latestDate, previousDate } from "@/lib/stats";
 import { buildMetrics } from "@/lib/trend";
-import { dispersionKind, fmt, longDate, shortDate, signed } from "@/lib/format";
+import { fmt, longDate, signed } from "@/lib/format";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -25,7 +26,6 @@ export default async function ClubPage({ params }: { params: Promise<{ slug: str
   const prev = prevD ? clubStats(prevD, meta.id) : null;
   const rows = shots.filter((x) => x.date === date && x.club === meta.id).sort((a, b) => a.shot - b.shot);
   const metrics = buildMetrics([meta.id], ["carry", "total", "carry_sd", "hit_pct", "from_target", "spin", "launch", "smash", "ball_speed", "club_speed"], true);
-  const shotsImgs = clubDates.flatMap((d) => getDispersion(d, meta.slug).map((src) => ({ d, src })));
   const diff = (a: number | null, b: number | null | undefined, d = 1) => (prev && a !== null && b !== null && b !== undefined ? <small>{signed(a - b, d)}</small> : null);
 
   return (
@@ -64,21 +64,9 @@ export default async function ClubPage({ params }: { params: Promise<{ slug: str
       <section className="panel">
         <div className="panel-head">
           <h2>Dispersion</h2>
-          <p className="sub">Screenshots from the TrackMan app.</p>
+          <p className="sub">Where each shot finished, looking down the range from the left. Side-to-side miss is read off the TrackMan app.</p>
         </div>
-        {shotsImgs.length ? (
-          <div className="gallery">
-            {shotsImgs.map(({ d, src }) => (
-              <figure className="shot-img" key={src}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={src} alt={`${meta.label} dispersion by ${dispersionKind(src).toLowerCase() || "shot"}, ${shortDate(d)}`} loading="lazy" />
-                <figcaption><span className="dot" style={{ background: meta.color }} />{shortDate(d)}{dispersionKind(src) ? `, ${dispersionKind(src).toLowerCase()} distance` : ""}</figcaption>
-              </figure>
-            ))}
-          </div>
-        ) : (
-          <div className="empty">No dispersion screenshots for this club yet. Add one at <code>public/dispersion/{date}/{meta.slug}.png</code> and it will show up here and on the <Link href="/dispersion" style={{ textDecoration: "underline" }}>Dispersion</Link> page.</div>
-        )}
+        <DispersionMap shots={mapShots(date, meta.id)} color={meta.color} label={meta.label} target={s.target} />
       </section>
 
       <section className="panel">

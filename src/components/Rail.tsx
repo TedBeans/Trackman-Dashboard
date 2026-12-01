@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import ThemePicker from "./ThemePicker";
 
 type Club = { slug: string; short: string; label: string; color: string };
 
@@ -32,7 +33,10 @@ export default function Rail({ clubs, dates }: { clubs: Club[]; dates: string[] 
           <Link key={d} href={`/session/${d}`} {...cur(`/session/${d}`)}>{fmt(d)}</Link>
         ))}
       </nav>
-      <div className="rail-foot">5 Iron Golf, Clayton</div>
+      <div className="rail-foot">
+        <ThemePicker />
+        5 Iron Golf, Clayton
+      </div>
     </aside>
   );
 }

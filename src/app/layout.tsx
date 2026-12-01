@@ -11,7 +11,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const { clubs, dates } = getData();
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: `try{var t=localStorage.getItem("tm-theme");if(t&&t!=="turf")document.documentElement.dataset.theme=t}catch(e){}` }} />
+      </head>
       <body>
         <div className="shell">
           <Rail clubs={clubs.map(({ slug, short, label, color }) => ({ slug, short, label, color }))} dates={[...dates].reverse()} />
