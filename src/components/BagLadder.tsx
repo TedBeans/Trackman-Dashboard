@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export type LadderRow = {
   id: string;
@@ -12,12 +12,26 @@ export type LadderRow = {
   fromTarget: number | null;
 };
 
-const W = 960, LEFT = 128, RIGHT = 132, TOP = 34, ROW = 48;
+const TOP = 34;
 const mean = (a: number[]) => a.reduce((x, y) => x + y, 0) / (a.length || 1);
 
 export default function BagLadder({ rows }: { rows: LadderRow[] }) {
   const [mode, setMode] = useState<"carry" | "total">("carry");
   const [hover, setHover] = useState<number | null>(null);
+  // Draw at the real pixel width so text stays readable on a phone.
+  const box = useRef<HTMLDivElement>(null);
+  const [W, setW] = useState(960);
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => setW(Math.max(300, Math.round(el.clientWidth))));
+    ro.observe(el);
+    setW(Math.max(300, Math.round(el.clientWidth)));
+    return () => ro.disconnect();
+  }, []);
+  const narrow = W < 620;
+  const LEFT = narrow ? 70 : 128, RIGHT = narrow ? 40 : 132, ROW = narrow ? 42 : 48;
+  const short = (l: string) => (narrow ? l.replace(" Gap Wedge", "").replace(" Wedge", "").replace(" Hybrid", "H").replace(" Iron", "i") : l);
 
   const pick = (r: LadderRow) => (mode === "carry" ? r.carries : r.totals);
   const hi = Math.max(...rows.flatMap((r) => [...pick(r), r.target ?? 0]));
@@ -45,7 +59,7 @@ export default function BagLadder({ rows }: { rows: LadderRow[] }) {
         </div>
       </div>
 
-      <div className="chart">
+      <div className="chart ladder" ref={box}>
         <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Bag ladder: ${mode} distance by club`}>
           <g className="grid axis">
             {ticks.map((t) => (
@@ -56,8 +70,8 @@ export default function BagLadder({ rows }: { rows: LadderRow[] }) {
             ))}
           </g>
           <g className="axis">
-            <text x={W - RIGHT + 14} y={TOP - 14}>Avg</text>
-            <text x={W - 4} y={TOP - 14} textAnchor="end">Next club</text>
+            <text x={W - RIGHT + (narrow ? 8 : 14)} y={TOP - 14}>Avg</text>
+            {!narrow && <text x={W - 4} y={TOP - 14} textAnchor="end">Next club</text>}
           </g>
 
           {rows.map((r, i) => {
@@ -68,7 +82,7 @@ export default function BagLadder({ rows }: { rows: LadderRow[] }) {
             const dim = hover !== null && hover !== i;
             return (
               <g key={r.id} opacity={dim ? 0.35 : 1} style={{ transition: "opacity .15s" }}>
-                <text x={LEFT - 18} y={cy + 4.5} textAnchor="end" style={{ fill: "var(--text)", fontSize: 14, fontWeight: 600 }}>{r.label}</text>
+                <text x={LEFT - 18} y={cy + 4.5} textAnchor="end" style={{ fill: "var(--text)", fontSize: 14, fontWeight: 600 }}>{short(r.label)}</text>
                 <circle cx={LEFT - 8} cy={cy} r={4} fill={r.color} />
                 <line x1={x(lo)} x2={x(up)} y1={cy} y2={cy} stroke={r.color} strokeOpacity={0.35} strokeWidth={2} strokeLinecap="round" />
                 {vals.map((v, k) => (
@@ -78,8 +92,8 @@ export default function BagLadder({ rows }: { rows: LadderRow[] }) {
                   <rect x={x(r.target) - 5} y={cy - 5} width={10} height={10} transform={`rotate(45 ${x(r.target)} ${cy})`} fill="none" stroke="var(--chalk)" strokeWidth={1.75} />
                 )}
                 <circle cx={x(avgs[i])} cy={cy} r={6.5} fill={r.color} stroke="var(--panel)" strokeWidth={2.5} />
-                <text x={W - RIGHT + 14} y={cy + 4.5} style={{ fill: "var(--text)", fontSize: 14, fontWeight: 600 }}>{avgs[i].toFixed(0)}</text>
-                <text x={W - 4} y={cy + 4.5} textAnchor="end" style={{ fill: "var(--faint)", fontSize: 13 }}>{gap === null ? "" : `−${gap.toFixed(0)}`}</text>
+                <text x={W - RIGHT + (narrow ? 8 : 14)} y={cy + 4.5} style={{ fill: "var(--text)", fontSize: 14, fontWeight: 600 }}>{avgs[i].toFixed(0)}</text>
+                {!narrow && <text x={W - 4} y={cy + 4.5} textAnchor="end" style={{ fill: "var(--faint)", fontSize: 13 }}>{gap === null ? "" : `−${gap.toFixed(0)}`}</text>}
                 <rect x={0} y={cy - ROW / 2} width={W} height={ROW} fill="transparent" onMouseEnter={() => setHover(i)} onMouseLeave={() => setHover(null)} onFocus={() => setHover(i)} tabIndex={0} aria-label={`${r.label}: average ${mode} ${avgs[i].toFixed(1)} yards`} />
               </g>
             );

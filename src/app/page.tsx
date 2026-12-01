@@ -22,7 +22,7 @@ export default function Today() {
         <p className="sub">Built from your {longDate(date)} session. The plan leans on the clubs that missed the target most, and rebuilds whenever new data is added.</p>
       </header>
 
-      <div className="split" style={{ gridTemplateColumns: "minmax(0, 2fr) minmax(0, 1fr)" }}>
+      <div className="split wide">
         <section className="panel">
           <div className="timeline" role="list">
             {plan.map((b, i) => (
@@ -45,10 +45,10 @@ export default function Today() {
               <div key={goal.id} style={{ padding: "10px 0", display: "grid", gap: 6 }}>
                 <b style={{ fontWeight: 600, fontSize: 13.5 }}>{goal.title ?? `${labelOf(goal.club)} ${m.label.toLowerCase()}`}</b>
                 <div className="bar" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Number.isNaN(pct) ? 0 : Math.round(pct * 100)} aria-label={met ? "Goal met" : "Progress toward goal"}><i style={{ width: `${Number.isNaN(pct) ? 0 : Math.max(pct * 100, 2)}%` }} /></div>
-                <div style={{ display: "flex", justifyContent: "space-between", fontSize: 12.5, color: "var(--muted)" }}>
-                  <span>Start {fmt(first, m.digits)}{u}</span>
-                  <span style={{ color: "var(--text)" }}>Now {fmt(current, m.digits)}{u}</span>
-                  <span>Goal {fmt(goal.target, m.digits)}{u}</span>
+                <div className="goal-nums">
+                  <span><small>Start</small>{fmt(first, m.digits)}{u}</span>
+                  <span className="now"><small>Now</small>{fmt(current, m.digits)}{u}</span>
+                  <span><small>Goal</small>{fmt(goal.target, m.digits)}{u}</span>
                 </div>
               </div>
             );
