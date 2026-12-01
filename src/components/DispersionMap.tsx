@@ -127,7 +127,7 @@ export default function DispersionMap({ shots, color, label, target, title, comp
             <text x={L + plotW} y={T + plotH + 52} textAnchor="end">Distance, yds</text>
             {yt.map((v) => <text key={v} x={L - 10} y={y(v) + 4} textAnchor="end">{v === 0 ? "0" : Math.abs(v)}</text>)}
             <text x={L - 10} y={T - 4} textAnchor="end" className="dmap-side">Left</text>
-            <text x={L - 10} y={T + plotH + 14} textAnchor="end" className="dmap-side">Right</text>
+            <text x={L - 10} y={T + plotH - 6} textAnchor="end" className="dmap-side">Right</text>
             {target !== null && <text x={x(target)} y={T + plotH + 52} textAnchor="middle" className="dmap-tlabel">Target {target}</text>}
           </g>
         </svg>

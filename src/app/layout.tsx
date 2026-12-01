@@ -24,7 +24,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: `try{var t=localStorage.getItem("tm-theme");if(t&&t!=="graphite")document.documentElement.dataset.theme=t}catch(e){}` }} />
+        <script dangerouslySetInnerHTML={{ __html: `try{var t=localStorage.getItem("tm-theme-v2");if(t&&t!=="graphite")document.documentElement.dataset.theme=t}catch(e){}` }} />
       </head>
       <body>
         <div className="shell">

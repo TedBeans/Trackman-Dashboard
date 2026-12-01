@@ -18,7 +18,7 @@ export default function ThemePicker() {
     setTheme(id);
     if (id === "graphite") delete document.documentElement.dataset.theme;
     else document.documentElement.dataset.theme = id;
-    try { localStorage.setItem("tm-theme", id); } catch {}
+    try { localStorage.setItem("tm-theme-v2", id); } catch {}
   };
   const cur = THEMES.find((t) => t.id === theme);
   return (
