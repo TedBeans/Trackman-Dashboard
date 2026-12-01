@@ -5,7 +5,7 @@ import TrendPanel from "@/components/TrendPanel";
 import { getData, getDispersion } from "@/lib/data";
 import { clubStats, latestDate, previousDate } from "@/lib/stats";
 import { buildMetrics } from "@/lib/trend";
-import { fmt, longDate, shortDate, signed } from "@/lib/format";
+import { dispersionKind, fmt, longDate, shortDate, signed } from "@/lib/format";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -71,8 +71,8 @@ export default async function ClubPage({ params }: { params: Promise<{ slug: str
             {shotsImgs.map(({ d, src }) => (
               <figure className="shot-img" key={src}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={src} alt={`${meta.label} dispersion, ${shortDate(d)}`} loading="lazy" />
-                <figcaption><span className="dot" style={{ background: meta.color }} />{shortDate(d)}</figcaption>
+                <img src={src} alt={`${meta.label} dispersion by ${dispersionKind(src).toLowerCase() || "shot"}, ${shortDate(d)}`} loading="lazy" />
+                <figcaption><span className="dot" style={{ background: meta.color }} />{shortDate(d)}{dispersionKind(src) ? `, ${dispersionKind(src).toLowerCase()} distance` : ""}</figcaption>
               </figure>
             ))}
           </div>

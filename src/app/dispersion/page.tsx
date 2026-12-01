@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { allDispersion, getData } from "@/lib/data";
-import { longDate } from "@/lib/format";
+import { dispersionKind, longDate } from "@/lib/format";
 
 export default function DispersionPage() {
   const { clubs } = getData();
@@ -29,7 +29,9 @@ export default function DispersionPage() {
         </div>
       )}
 
-      {[...byDate.entries()].map(([date, list]) => (
+      {[...byDate.entries()].map(([date, raw]) => {
+        const list = [...raw].sort((a, b) => clubs.findIndex((c) => c.slug === a.slug) - clubs.findIndex((c) => c.slug === b.slug) || a.src.localeCompare(b.src));
+        return (
         <section className="panel" key={date}>
           <div className="panel-head">
             <h2>{longDate(date)}</h2>
@@ -41,17 +43,18 @@ export default function DispersionPage() {
               return (
                 <figure className="shot-img" key={i.src}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={i.src} alt={`${meta?.label ?? i.slug} dispersion, ${date}`} loading="lazy" />
+                  <img src={i.src} alt={`${meta?.label ?? i.slug} dispersion by ${dispersionKind(i.src).toLowerCase() || "shot"}, ${date}`} loading="lazy" />
                   <figcaption>
                     <span className="dot" style={{ background: meta?.color ?? "var(--faint)" }} />
-                    {meta ? <Link href={`/clubs/${meta.slug}`}>{meta.label}</Link> : i.slug}
+                    <span>{meta ? <Link href={`/clubs/${meta.slug}`}>{meta.label}</Link> : i.slug}{dispersionKind(i.src) ? `, ${dispersionKind(i.src).toLowerCase()}` : ""}</span>
                   </figcaption>
                 </figure>
               );
             })}
           </div>
         </section>
-      ))}
+        );
+      })}
     </div>
   );
 }

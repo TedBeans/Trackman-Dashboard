@@ -130,7 +130,7 @@ tbody tr:hover td { background: color-mix(in srgb, var(--panel-2) 60%, transpare
 .key-bar { width: 14px; height: 4px; border-radius: 2px; background: var(--faint); }
 
 /* ---------- gallery ---------- */
-.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; }
 .shot-img { margin: 0; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--panel); }
 .shot-img img { display: block; width: 100%; height: auto; }
 .shot-img figcaption { padding: 9px 12px; font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 8px; }

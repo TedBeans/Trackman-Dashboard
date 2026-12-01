@@ -9,3 +9,9 @@ export const longDate = (iso: string) =>
 
 export const shortDate = (iso: string) =>
   new Date(iso + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" });
+
+/** "carry" or "total" from a dispersion file name like 7i-carry.jpg */
+export const dispersionKind = (src: string) => {
+  const m = src.toLowerCase().match(/-(carry|total)\.[a-z]+$/);
+  return m ? (m[1] === "carry" ? "Carry" : "Total") : "";
+};
