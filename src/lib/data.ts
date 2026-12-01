@@ -49,6 +49,7 @@ export type Goal = {
   metric: "hit_pct" | "from_target" | "carry_sd" | "carry" | "total" | "spin" | "smash";
   target: number;
   direction: "up" | "down";
+  title?: string;
   note?: string;
 };
 

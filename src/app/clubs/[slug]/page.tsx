@@ -127,7 +127,7 @@ export default async function ClubPage({ params }: { params: Promise<{ slug: str
             const m = METRICS[goal.metric as MetricKey];
             return (
               <div className="goal" key={goal.id}>
-                <div><h3>{m.label.replace("(sd)", "(SD)")} {goal.direction === "up" ? "at least" : "at most"} {fmt(goal.target, m.digits)}{m.unit === "%" ? "%" : m.unit ? ` ${m.unit}` : ""}</h3></div>
+                <div><h3>{goal.title ?? m.label}</h3><p className="meta">Goal: {goal.direction === "up" ? "reach" : "get down to"} {fmt(goal.target, m.digits)}{m.unit === "%" ? "%" : m.unit ? ` ${m.unit}` : ""}</p></div>
                 <div><div className="bar"><i style={{ width: `${Number.isNaN(pct) ? 0 : pct * 100}%` }} /></div></div>
                 <div className="val">{fmt(current, m.digits)}{m.unit === "%" ? "%" : ""} <small>{met ? "goal met" : "now"}</small></div>
               </div>

@@ -38,18 +38,22 @@ export default function Today() {
         </section>
         <section className="panel">
           <div className="panel-head" style={{ marginBottom: 6 }}><h2>Goals</h2></div>
-          {goals.map(({ goal, current, met, pct }) => {
+          {goals.map(({ goal, current, first, met, pct }) => {
             const m = METRICS[goal.metric as MetricKey];
+            const u = m.unit === "%" ? "%" : m.unit ? ` ${m.unit}` : "";
             return (
               <div key={goal.id} style={{ padding: "10px 0", display: "grid", gap: 6 }}>
-                <div style={{ display: "flex", justifyContent: "space-between", gap: 10, fontSize: 13.5 }}>
-                  <b style={{ fontWeight: 600 }}>{labelOf(goal.club)} {m.label.toLowerCase().replace("(sd)", "(SD)")}</b>
-                  <span style={{ color: "var(--muted)", whiteSpace: "nowrap" }}>{fmt(current, m.digits)}{m.unit === "%" ? "%" : ""} of {fmt(goal.target, m.digits)}</span>
+                <b style={{ fontWeight: 600, fontSize: 13.5 }}>{goal.title ?? `${labelOf(goal.club)} ${m.label.toLowerCase()}`}</b>
+                <div className="bar" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Number.isNaN(pct) ? 0 : Math.round(pct * 100)} aria-label={met ? "Goal met" : "Progress toward goal"}><i style={{ width: `${Number.isNaN(pct) ? 0 : Math.max(pct * 100, 2)}%` }} /></div>
+                <div style={{ display: "flex", justifyContent: "space-between", fontSize: 12.5, color: "var(--muted)" }}>
+                  <span>Start {fmt(first, m.digits)}{u}</span>
+                  <span style={{ color: "var(--text)" }}>Now {fmt(current, m.digits)}{u}</span>
+                  <span>Goal {fmt(goal.target, m.digits)}{u}</span>
                 </div>
-                <div className="bar" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Number.isNaN(pct) ? 0 : Math.round(pct * 100)} aria-label={met ? "Goal met" : "Progress toward goal"}><i style={{ width: `${Number.isNaN(pct) ? 0 : pct * 100}%` }} /></div>
               </div>
             );
           })}
+          <p className="sub" style={{ fontSize: 12.5, marginTop: 6 }}>These are placeholders. Tell me your real goals and I will replace them.</p>
         </section>
       </div>
 

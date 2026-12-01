@@ -62,8 +62,8 @@ export default function DrillsPage() {
           return (
             <div className="goal" key={goal.id}>
               <div>
-                <h3>{labelOf(goal.club)}: {m.label.toLowerCase().replace("(sd)", "(SD)")} {goal.direction === "up" ? "at least" : "at most"} {fmt(goal.target, m.digits)}{m.unit === "%" ? "%" : m.unit ? ` ${m.unit}` : ""}</h3>
-                {goal.note && <p className="meta">{goal.note}</p>}
+                <h3>{goal.title ?? `${labelOf(goal.club)}: ${m.label}`}</h3><p className="meta">Goal: {goal.direction === "up" ? "reach" : "get down to"} {fmt(goal.target, m.digits)}{m.unit === "%" ? "%" : m.unit ? ` ${m.unit}` : ""}</p>
+                
               </div>
               <div>
                 <div className="bar" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Number.isNaN(pct) ? 0 : Math.round(pct * 100)} aria-label="Progress toward goal"><i style={{ width: `${Number.isNaN(pct) ? 0 : pct * 100}%` }} /></div>

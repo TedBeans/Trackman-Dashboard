@@ -1,7 +1,7 @@
 [
-  { "id": "5i-hit",   "club": "5 Iron",   "metric": "hit_pct",       "target": 25, "direction": "up",   "note": "Starter goal. Edit me." },
-  { "id": "5i-from",  "club": "5 Iron",   "metric": "from_target",   "target": 20, "direction": "down", "note": "Starter goal. Edit me." },
-  { "id": "7i-hit",   "club": "7 Iron",   "metric": "hit_pct",       "target": 50, "direction": "up",   "note": "Starter goal. Edit me." },
-  { "id": "dr-carry", "club": "Driver",   "metric": "carry_sd",      "target": 8,  "direction": "down", "note": "Starter goal. Edit me." },
-  { "id": "wg-from",  "club": "52 Wedge", "metric": "from_target",   "target": 8,  "direction": "down", "note": "Starter goal. Edit me." }
+  { "id": "5i-hit",   "club": "5 Iron",   "metric": "hit_pct",     "target": 15, "direction": "up",   "title": "5 Iron: hit the target more often",  "note": "Placeholder goal. Tell me yours and I will swap it in." },
+  { "id": "5i-from",  "club": "5 Iron",   "metric": "from_target", "target": 22, "direction": "down", "title": "5 Iron: finish closer to the target", "note": "Placeholder goal." },
+  { "id": "7i-hit",   "club": "7 Iron",   "metric": "hit_pct",     "target": 45, "direction": "up",   "title": "7 Iron: hit the target more often",  "note": "Placeholder goal." },
+  { "id": "dr-carry", "club": "Driver",   "metric": "carry_sd",    "target": 9,  "direction": "down", "title": "Driver: tighter carry distance",      "note": "Placeholder goal." },
+  { "id": "wg-from",  "club": "52 Wedge", "metric": "from_target", "target": 9,  "direction": "down", "title": "52° Wedge: finish closer to the target", "note": "Placeholder goal." }
 ]
