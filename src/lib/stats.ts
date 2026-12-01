@@ -1,0 +1,136 @@
+import { getData, type Shot, type Summary } from "./data";
+
+export const mean = (a: number[]) => (a.length ? a.reduce((x, y) => x + y, 0) / a.length : NaN);
+export const sd = (a: number[]) => {
+  if (a.length < 2) return 0;
+  const m = mean(a);
+  return Math.sqrt(a.reduce((s, x) => s + (x - m) ** 2, 0) / a.length);
+};
+export const quantile = (a: number[], q: number) => {
+  if (!a.length) return NaN;
+  const s = [...a].sort((x, y) => x - y);
+  const pos = (s.length - 1) * q;
+  const lo = Math.floor(pos);
+  const hi = Math.ceil(pos);
+  return s[lo] + (s[hi] - s[lo]) * (pos - lo);
+};
+const vals = (shots: Shot[], f: (s: Shot) => number | null) => shots.map(f).filter((v): v is number => v !== null && !Number.isNaN(v));
+
+export type ClubStats = {
+  date: string;
+  club: string;
+  n: number;
+  carry: number;
+  carryMin: number;
+  carryMax: number;
+  carryQ1: number;
+  carryQ3: number;
+  carryMedian: number;
+  carrySd: number;
+  total: number;
+  clubSpeed: number;
+  ballSpeed: number;
+  smash: number;
+  launch: number;
+  spin: number;
+  apex: number;
+  attack: number;
+  target: number | null;
+  hitPct: number | null;
+  fromTarget: number | null;
+  mishits: Shot[];
+};
+
+export function clubStats(date: string, club: string): ClubStats | null {
+  const { shots, summaries } = getData();
+  const rows = shots.filter((s) => s.date === date && s.club === club);
+  if (!rows.length) return null;
+  const carries = rows.map((r) => r.carry);
+  const median = quantile(carries, 0.5);
+  const both = rows.filter((r) => r.clubSpeed !== null && r.ballSpeed !== null);
+  const sm: Summary | undefined = summaries.find((s) => s.date === date && s.club === club);
+  return {
+    date,
+    club,
+    n: rows.length,
+    carry: mean(carries),
+    carryMin: Math.min(...carries),
+    carryMax: Math.max(...carries),
+    carryQ1: quantile(carries, 0.25),
+    carryQ3: quantile(carries, 0.75),
+    carryMedian: median,
+    carrySd: sd(carries),
+    total: mean(rows.map((r) => r.total)),
+    clubSpeed: mean(vals(rows, (r) => r.clubSpeed)),
+    ballSpeed: mean(vals(rows, (r) => r.ballSpeed)),
+    smash: both.length ? mean(both.map((r) => r.ballSpeed! / r.clubSpeed!)) : NaN,
+    launch: mean(vals(rows, (r) => r.launch)),
+    spin: mean(vals(rows, (r) => r.spin)),
+    apex: mean(vals(rows, (r) => r.apex)),
+    attack: mean(vals(rows, (r) => r.attack)),
+    target: sm?.target ?? null,
+    hitPct: sm?.hitPct ?? null,
+    fromTarget: sm?.fromTarget ?? null,
+    // A "miss" is a shot that carried less than 80% of the club's median carry.
+    mishits: rows.filter((r) => r.carry < median * 0.8),
+  };
+}
+
+export function sessionStats(date: string): ClubStats[] {
+  const { clubs } = getData();
+  return clubs.map((c) => clubStats(date, c.id)).filter((s): s is ClubStats => s !== null);
+}
+
+export function previousDate(date: string, club?: string): string | null {
+  const { dates, shots } = getData();
+  const earlier = dates.filter((d) => d < date && (!club || shots.some((s) => s.date === d && s.club === club)));
+  return earlier.length ? earlier[earlier.length - 1] : null;
+}
+
+export function latestDate() {
+  const { dates } = getData();
+  return dates[dates.length - 1];
+}
+
+/** Value of a named metric for a club in a session (used by goals and the trend chart). */
+export type MetricKey = "carry" | "total" | "carry_sd" | "spin" | "smash" | "hit_pct" | "from_target" | "launch" | "ball_speed" | "club_speed";
+
+export const METRICS: Record<MetricKey, { label: string; unit: string; digits: number; pick: (s: ClubStats) => number }> = {
+  carry: { label: "Carry", unit: "yds", digits: 1, pick: (s) => s.carry },
+  total: { label: "Total", unit: "yds", digits: 1, pick: (s) => s.total },
+  carry_sd: { label: "Carry spread (SD)", unit: "yds", digits: 1, pick: (s) => s.carrySd },
+  hit_pct: { label: "Hit %", unit: "%", digits: 0, pick: (s) => s.hitPct ?? NaN },
+  from_target: { label: "From target", unit: "yds", digits: 1, pick: (s) => s.fromTarget ?? NaN },
+  spin: { label: "Spin", unit: "rpm", digits: 0, pick: (s) => s.spin },
+  smash: { label: "Smash factor", unit: "", digits: 2, pick: (s) => s.smash },
+  launch: { label: "Launch", unit: "°", digits: 1, pick: (s) => s.launch },
+  ball_speed: { label: "Ball speed", unit: "mph", digits: 1, pick: (s) => s.ballSpeed },
+  club_speed: { label: "Club speed", unit: "mph", digits: 1, pick: (s) => s.clubSpeed },
+};
+
+export function history(club: string, metric: MetricKey) {
+  const { dates } = getData();
+  return dates
+    .map((d) => {
+      const s = clubStats(d, club);
+      return s ? { date: d, value: METRICS[metric].pick(s), stats: s } : null;
+    })
+    .filter((x): x is { date: string; value: number; stats: ClubStats } => x !== null && !Number.isNaN(x.value));
+}
+
+export function goalProgress() {
+  const { goals, dates } = getData();
+  const latest = dates[dates.length - 1];
+  return goals.map((g) => {
+    const s = clubStats(latest, g.club);
+    const key = g.metric as MetricKey;
+    const current = s ? METRICS[key]?.pick(s) : NaN;
+    const first = history(g.club, key)[0]?.value ?? NaN;
+    const met = !Number.isNaN(current) && (g.direction === "up" ? current >= g.target : current <= g.target);
+    // 0..1 progress from first logged value toward the target
+    let pct = NaN;
+    if (!Number.isNaN(current) && !Number.isNaN(first) && first !== g.target) pct = Math.max(0, Math.min(1, (current - first) / (g.target - first)));
+    if (met) pct = 1;
+    return { goal: g, current, first, met, pct };
+  });
+}

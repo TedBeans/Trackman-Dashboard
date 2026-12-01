@@ -1,0 +1,9 @@
+[
+  { "id": "Driver",   "slug": "driver",  "short": "Driver", "label": "Driver",       "model": "Callaway Paradym", "loft": "Dr" },
+  { "id": "4 Hybrid", "slug": "4h",      "short": "4H",     "label": "4 Hybrid",     "model": "Callaway Rogue",   "loft": "4h" },
+  { "id": "5 Iron",   "slug": "5i",      "short": "5i",     "label": "5 Iron",       "model": "Callaway",         "loft": "5i" },
+  { "id": "7 Iron",   "slug": "7i",      "short": "7i",     "label": "7 Iron",       "model": "Callaway",         "loft": "7i" },
+  { "id": "50 Wedge", "slug": "50",      "short": "50°",    "label": "50° Gap Wedge","model": "Callaway",         "loft": "50°" },
+  { "id": "52 Wedge", "slug": "52",      "short": "52°",    "label": "52° Wedge",    "model": "",                 "loft": "52°" },
+  { "id": "58 Wedge", "slug": "58",      "short": "58°",    "label": "58° Wedge",    "model": "",                 "loft": "58°" }
+]
