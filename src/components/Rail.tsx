@@ -13,7 +13,8 @@ export default function Rail({ clubs, dates, latest }: { clubs: Club[]; dates: s
   return (
     <aside className="rail">
       <div className="rail-top">
-        <Link href="/" className="brand"><span className="brand-mark" aria-hidden />Practice log</Link>
+        <Link href="/" className="brand">{/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/icon.svg" width={26} height={26} alt="" style={{ borderRadius: 7 }} />Practice log</Link>
         <span className="pill">{fmt(latest)}</span>
       </div>
       <nav className="nav" aria-label="Main">

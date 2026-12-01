@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import Rail from "@/components/Rail";
 import { getData } from "@/lib/data";
@@ -6,8 +6,12 @@ import { clubStats, latestDate } from "@/lib/stats";
 
 export const metadata: Metadata = {
   title: "Trackman practice log",
-  description: "Daily TrackMan practice data, club by club.",
+  description: "Winter TrackMan practice, club by club.",
+  appleWebApp: { capable: true, title: "Practice log", statusBarStyle: "black-translucent" },
+  openGraph: { title: "Practice log", description: "Winter TrackMan practice, club by club.", type: "website" },
 };
+
+export const viewport: Viewport = { themeColor: "#0e0e0f" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const { clubs, dates, shots } = getData();
