@@ -3,37 +3,51 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import ThemePicker from "./ThemePicker";
 
-type Club = { slug: string; short: string; label: string; color: string };
+type Club = { slug: string; label: string; color: string; carry: number | null; hit: number | null; off: number | null; offPct: number | null; bars: number[] };
 
 const fmt = (iso: string) => new Date(iso + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" });
 
-export default function Rail({ clubs, dates }: { clubs: Club[]; dates: string[] }) {
+export default function Rail({ clubs, dates, latest }: { clubs: Club[]; dates: string[]; latest: string }) {
   const path = usePathname();
-  const cur = (href: string, exact = true) => (exact ? path === href : path.startsWith(href)) ? ({ "aria-current": "page" } as const) : {};
+  const cur = (href: string) => (path === href || path.startsWith(href + "/") ? ({ "aria-current": "page" } as const) : {});
   return (
     <aside className="rail">
-      <Link href="/" className="brand">
-        <span className="brand-mark" aria-hidden />
-        Practice log
-      </Link>
+      <div className="rail-top">
+        <Link href="/" className="brand"><span className="brand-mark" aria-hidden />Practice log</Link>
+        <span className="pill">{fmt(latest)}</span>
+      </div>
       <nav className="nav" aria-label="Main">
-        <Link href="/" {...(path === "/" || path.startsWith("/session") ? { "aria-current": "page" as const } : {})}>Overview</Link>
+        <Link href="/" {...(path === "/" ? { "aria-current": "page" as const } : {})}>Today</Link>
+        <Link href="/range" {...cur("/range")}>Range</Link>
         <Link href="/compare" {...cur("/compare")}>Compare</Link>
-        <Link href="/dispersion" {...cur("/dispersion")}>Dispersion</Link>
         <Link href="/drills" {...cur("/drills")}>Drills and goals</Link>
-        <div className="nav-group">Clubs</div>
-        {clubs.map((c) => (
-          <Link key={c.slug} href={`/clubs/${c.slug}`} {...cur(`/clubs/${c.slug}`)}>
-            <span className="dot" style={{ background: c.color }} aria-hidden />
-            {c.label}
-          </Link>
-        ))}
-        <div className="nav-group">Sessions</div>
-        {dates.slice(0, 8).map((d) => (
-          <Link key={d} href={`/session/${d}`} {...cur(`/session/${d}`)}>{fmt(d)}</Link>
-        ))}
       </nav>
+      <div className="club-head" aria-hidden><span /><span>Club</span><span>Shots</span><span>Off target</span></div>
+      <div className="club-list">
+        {clubs.map((c) => {
+          const mx = Math.max(...c.bars, 1);
+          const tone = c.offPct === null ? "" : c.offPct <= 0.08 ? "good" : c.offPct >= 0.13 ? "bad" : "";
+          return (
+            <Link key={c.slug} href={`/clubs/${c.slug}`} className="club-row" {...cur(`/clubs/${c.slug}`)}>
+              <span className="dot" style={{ background: c.color }} aria-hidden />
+              <div>
+                <b>{c.label}</b>
+                <small>{c.carry === null ? "no data" : `${c.carry.toFixed(0)} yds${c.hit !== null ? ` · hit ${c.hit}%` : ""}`}</small>
+              </div>
+              <svg width="49" height="24" aria-hidden>
+                {c.bars.map((v, k) => <rect key={k} x={k * 7} y={24 - (24 * v) / mx} width="4" height={(24 * v) / mx} rx="1" fill={c.color} fillOpacity=".85" />)}
+              </svg>
+              <span className={`off ${tone}`}>{c.off === null ? "" : c.off.toFixed(1)}</span>
+            </Link>
+          );
+        })}
+      </div>
+      <Link href="/drills" className="rail-plan"><b>Tomorrow&apos;s plan</b><br />90 minutes, built from {fmt(latest)}.</Link>
       <div className="rail-foot">
+        <div className="nav-group" style={{ padding: "0 0 6px" }}>Sessions</div>
+        <div className="chips" style={{ marginBottom: 14 }}>
+          {dates.slice(0, 6).map((d) => <Link key={d} href={`/session/${d}`} className="chip" {...cur(`/session/${d}`)}>{fmt(d)}</Link>)}
+        </div>
         <ThemePicker />
         5 Iron Golf, Clayton
       </div>

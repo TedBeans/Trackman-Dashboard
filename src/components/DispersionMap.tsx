@@ -10,14 +10,16 @@ type Props = {
   target: number | null;
   /** Shown above the map, e.g. "Dec 1". */
   title?: string;
+  /** Hide the headline numbers (used where the page already shows them). */
+  compact?: boolean;
 };
 
-const W = 1000, L = 58, R = 22, T = 18, B = 40;
+const W = 1000, L = 58, R = 22, T = 18, B = 58;
 const mean = (a: number[]) => a.reduce((x, y) => x + y, 0) / (a.length || 1);
 const sd = (a: number[]) => { const m = mean(a); return Math.sqrt(mean(a.map((v) => (v - m) ** 2))); };
 const niceStep = (span: number) => (span <= 60 ? 5 : span <= 140 ? 10 : 25);
 
-export default function DispersionMap({ shots, color, label, target, title }: Props) {
+export default function DispersionMap({ shots, color, label, target, title, compact }: Props) {
   const [mode, setMode] = useState<"carry" | "total">("carry");
   const cid = `clip-${label.replace(/\W/g, "")}`;
   const [hover, setHover] = useState<number | null>(null);
@@ -74,12 +76,12 @@ export default function DispersionMap({ shots, color, label, target, title }: Pr
   return (
     <div>
       <div className="panel-head" style={{ marginBottom: 10 }}>
-        <div className="facts" style={{ gap: "6px 30px" }}>
+        {!compact && <div className="facts" style={{ gap: "6px 30px" }}>
           <div className="fact"><span className="v">{mD.toFixed(0)}<small>yds</small></span><span className="l">Average {mode}</span></div>
           <div className="fact"><span className="v">{Math.abs(bias).toFixed(1)}<small>yds {Math.abs(bias) < 0.5 ? "" : bias < 0 ? "left" : "right"}</small></span><span className="l">Average miss</span></div>
           <div className="fact"><span className="v">{sd(ss).toFixed(1)}<small>yds</small></span><span className="l">Side spread (SD)</span></div>
           <div className="fact"><span className="v">{sd(ds).toFixed(1)}<small>yds</small></span><span className="l">Distance spread (SD)</span></div>
-        </div>
+        </div>}
         <div className="seg" role="group" aria-label="Distance measure">
           {(["carry", "total"] as const).map((m) => (
             <button key={m} aria-pressed={mode === m} onClick={() => { setMode(m); setHover(null); }}>{m === "carry" ? "Carry" : "Total"}</button>
@@ -122,11 +124,11 @@ export default function DispersionMap({ shots, color, label, target, title }: Pr
 
           <g className="axis">
             {xt.map((v) => <text key={v} x={x(v)} y={T + plotH + 20} textAnchor="middle">{v}</text>)}
-            <text x={L + plotW} y={T + plotH + 36} textAnchor="end">Distance, yds</text>
+            <text x={L + plotW} y={T + plotH + 52} textAnchor="end">Distance, yds</text>
             {yt.map((v) => <text key={v} x={L - 10} y={y(v) + 4} textAnchor="end">{v === 0 ? "0" : Math.abs(v)}</text>)}
             <text x={L - 10} y={T - 4} textAnchor="end" className="dmap-side">Left</text>
             <text x={L - 10} y={T + plotH + 14} textAnchor="end" className="dmap-side">Right</text>
-            {target !== null && <text x={x(target)} y={T + plotH + 36} textAnchor="middle" className="dmap-tlabel">Target {target}</text>}
+            {target !== null && <text x={x(target)} y={T + plotH + 52} textAnchor="middle" className="dmap-tlabel">Target {target}</text>}
           </g>
         </svg>
 

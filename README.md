@@ -37,3 +37,8 @@ npm run dev
 ## Deploy
 
 Import the repo in Vercel. The framework is detected as Next.js and the defaults work.
+
+
+## Layout
+
+Left rail lists every club with its carry, hit % and distance off target. **Today** shows tomorrow's 90-minute plan, goals and the bag ladder. **Range** plots the whole bag on one map. Each club page has Overview, Shots, Trend, Dispersion and Drills tabs. Default look is Graphite; pick other themes in the rail.

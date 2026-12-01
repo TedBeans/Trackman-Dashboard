@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import Rail from "@/components/Rail";
 import { getData } from "@/lib/data";
+import { clubStats, latestDate } from "@/lib/stats";
 
 export const metadata: Metadata = {
   title: "Trackman practice log",
@@ -9,15 +10,25 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  const { clubs, dates } = getData();
+  const { clubs, dates, shots } = getData();
+  const latest = latestDate();
+  const railClubs = clubs.map((c) => {
+    const st = clubStats(latest, c.id);
+    return {
+      slug: c.slug, label: c.label, color: c.color,
+      carry: st?.carry ?? null, hit: st?.hitPct ?? null,
+      offPct: st && st.fromTarget !== null && st.target ? st.fromTarget / st.target : null, off: st?.fromTarget ?? null,
+      bars: shots.filter((x) => x.date === latest && x.club === c.id).slice(0, 7).map((x) => x.carry),
+    };
+  });
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: `try{var t=localStorage.getItem("tm-theme");if(t&&t!=="turf")document.documentElement.dataset.theme=t}catch(e){}` }} />
+        <script dangerouslySetInnerHTML={{ __html: `try{var t=localStorage.getItem("tm-theme");if(t&&t!=="graphite")document.documentElement.dataset.theme=t}catch(e){}` }} />
       </head>
       <body>
         <div className="shell">
-          <Rail clubs={clubs.map(({ slug, short, label, color }) => ({ slug, short, label, color }))} dates={[...dates].reverse()} />
+          <Rail clubs={railClubs} dates={[...dates].reverse()} latest={latest} />
           <main className="main">{children}</main>
         </div>
       </body>

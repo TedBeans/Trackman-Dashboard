@@ -2,21 +2,21 @@
 import { useEffect, useState } from "react";
 
 const THEMES = [
-  { id: "turf", name: "Turf", bg: "#0c120f", accent: "#e9e4c1" },
-  { id: "midnight", name: "Midnight", bg: "#090d16", accent: "#9cc4ff" },
   { id: "graphite", name: "Graphite", bg: "#0e0e0f", accent: "#ff9a4d" },
+  { id: "midnight", name: "Midnight", bg: "#090d16", accent: "#9cc4ff" },
+  { id: "turf", name: "Turf", bg: "#0c120f", accent: "#e9e4c1" },
   { id: "plum", name: "Plum", bg: "#110c15", accent: "#e6b3f2" },
   { id: "daylight", name: "Daylight", bg: "#f4f6f9", accent: "#1d4ed8" },
 ] as const;
 
 export default function ThemePicker() {
-  const [theme, setTheme] = useState("turf");
+  const [theme, setTheme] = useState("graphite");
   useEffect(() => {
-    setTheme(document.documentElement.dataset.theme || "turf");
+    setTheme(document.documentElement.dataset.theme || "graphite");
   }, []);
   const pick = (id: string) => {
     setTheme(id);
-    if (id === "turf") delete document.documentElement.dataset.theme;
+    if (id === "graphite") delete document.documentElement.dataset.theme;
     else document.documentElement.dataset.theme = id;
     try { localStorage.setItem("tm-theme", id); } catch {}
   };
