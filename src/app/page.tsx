@@ -4,7 +4,7 @@ import { drillPlan } from "@/lib/drills";
 import { getData } from "@/lib/data";
 import { METRICS, goalProgress, latestDate, type MetricKey } from "@/lib/stats";
 import { fmt, longDate } from "@/lib/format";
-import { ladderRows } from "@/lib/views";
+import { bagRows } from "@/lib/views";
 
 export default function Today() {
   const { clubs } = getData();
@@ -60,9 +60,9 @@ export default function Today() {
       <section className="panel">
         <div className="panel-head">
           <h2>Your bag, by distance</h2>
-          <p className="sub">Longest club on top. Averages use only your good shots: carry, spin and roll-out all close to that club's norm. Faded dots were left out. <Link href={`/session/${date}`} style={{ textDecoration: "underline" }}>Open the full session</Link></p>
+          <p className="sub">Longest club on top. Every session combined. Averages use only your good shots: carry, spin and roll-out all close to that club's norm. Faded dots were left out. <Link href={`/session/${date}`} style={{ textDecoration: "underline" }}>Open the full session</Link></p>
         </div>
-        <BagLadder rows={ladderRows(date)} />
+        <BagLadder rows={bagRows()} />
       </section>
     </div>
   );
