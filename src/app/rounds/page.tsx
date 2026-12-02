@@ -1,0 +1,90 @@
+import rounds from "../../../data/rounds.json";
+import { longDate } from "@/lib/format";
+
+type Hole = { hole: number; par: number; hcp: number; score: number };
+const toPar = (n: number) => (n === 0 ? "E" : n > 0 ? `+${n}` : `${n}`);
+const sum = (a: number[]) => a.reduce((x, y) => x + y, 0);
+
+function cell(h: Hole) {
+  const d = h.score - h.par;
+  const style: React.CSSProperties = { fontWeight: 600 };
+  if (d < 0) style.color = "var(--good)";
+  else if (d >= 2) style.color = "var(--bad)";
+  else if (d === 1) style.color = "var(--text)";
+  else style.color = "var(--muted)";
+  return style;
+}
+
+export default function RoundsPage() {
+  const list = [...rounds].sort((a, b) => b.date.localeCompare(a.date));
+  return (
+    <div className="stack">
+      <header className="page-head" style={{ marginBottom: 20 }}>
+        <h1>Rounds</h1>
+        <p className="sub">Simulator rounds from the TrackMan app. Add each one to <code>data/rounds.json</code>.</p>
+      </header>
+      {list.map((r) => {
+        const holes = r.holes as Hole[];
+        const gross = sum(holes.map((h) => h.score));
+        const par = sum(holes.map((h) => h.par));
+        const front = holes.slice(0, 9), back = holes.slice(9);
+        const mix = {
+          birdies: holes.filter((h) => h.score - h.par < 0).length,
+          pars: holes.filter((h) => h.score === h.par).length,
+          bogeys: holes.filter((h) => h.score - h.par === 1).length,
+          worse: holes.filter((h) => h.score - h.par >= 2).length,
+        };
+        const byPar = [3, 4, 5].map((p) => {
+          const hs = holes.filter((h) => h.par === p);
+          return { p, n: hs.length, over: sum(hs.map((h) => h.score - h.par)) };
+        });
+        const worst = [...byPar].sort((a, b) => b.over / b.n - a.over / a.n)[0];
+        const s = r.stats;
+        const tiles: { l: string; v: string; u?: string; avg: string; better: boolean | null }[] = [
+          { l: "Fairways hit", v: `${s.fairways.value}`, u: "%", avg: `${s.fairways.avg}%`, better: s.fairways.value > s.fairways.avg },
+          { l: "Average drive", v: s.avgDrive.value.toFixed(1), u: "yds", avg: `${s.avgDrive.avg} yds`, better: s.avgDrive.value > s.avgDrive.avg },
+          { l: "Greens in regulation", v: `${s.gir.value}`, u: "%", avg: `${s.gir.avg}%`, better: null },
+          { l: "Scrambling", v: `${s.scrambling.value}`, u: "%", avg: `${s.scrambling.avg}%`, better: s.scrambling.value > s.scrambling.avg },
+          { l: "Putts", v: `${s.putts.value}`, avg: `${s.putts.avg}`, better: s.putts.value < s.putts.avg },
+          { l: "Putts per hole", v: s.puttsPerHole.value.toFixed(1), avg: `${s.puttsPerHole.avg}`, better: s.puttsPerHole.value < s.puttsPerHole.avg },
+        ];
+        return (
+          <section className="panel" key={r.id}>
+            <div className="panel-head">
+              <h2>{r.course}</h2>
+              <p className="sub">{longDate(r.date)} · {r.kind}</p>
+            </div>
+            <div className="tiles" style={{ marginBottom: 12 }}>
+              <div className="tile"><div className="v">{gross}<small>{toPar(gross - par)}</small></div><div className="l">Gross score</div></div>
+              <div className="tile"><div className="v">{sum(front.map((h) => h.score))} / {sum(back.map((h) => h.score))}</div><div className="l">Front / back nine</div></div>
+              <div className="tile"><div className="v">{mix.birdies}</div><div className="l">Birdies</div></div>
+              <div className="tile"><div className="v">{mix.pars} / {mix.bogeys} / {mix.worse}</div><div className="l">Pars / bogeys / doubles+</div></div>
+            </div>
+            <div className="tiles">
+              {tiles.map((t) => (
+                <div className="tile" key={t.l}>
+                  <div className="v" style={t.better === null ? undefined : { color: t.better ? "var(--good)" : "var(--bad)" }}>{t.v}{t.u && <small>{t.u}</small>}</div>
+                  <div className="l">{t.l}</div>
+                  <div className="l" style={{ fontSize: 12 }}>App average {t.avg}</div>
+                </div>
+              ))}
+            </div>
+            <p className="sub" style={{ margin: "14px 0 0" }}>
+              Longest drive {s.longestDrive} yds. Scoring by hole type: {byPar.map((b) => `par ${b.p}s ${toPar(b.over)} over ${b.n} holes`).join(", ")}. Biggest cost: par {worst.p}s.
+            </p>
+            <div className="table-wrap" style={{ marginTop: 14 }}>
+              <table>
+                <thead><tr><th>Hole</th>{holes.map((h) => <th key={h.hole} style={{ textAlign: "center" }}>{h.hole}</th>)}</tr></thead>
+                <tbody>
+                  <tr><td className="num-muted">Par</td>{holes.map((h) => <td key={h.hole} style={{ textAlign: "center" }} className="num-muted">{h.par}</td>)}</tr>
+                  <tr><td className="num-muted">Hdcp</td>{holes.map((h) => <td key={h.hole} style={{ textAlign: "center" }} className="num-muted">{h.hcp}</td>)}</tr>
+                  <tr><td>Score</td>{holes.map((h) => <td key={h.hole} style={{ textAlign: "center", ...cell(h) }}>{h.score}</td>)}</tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        );
+      })}
+    </div>
+  );
+}

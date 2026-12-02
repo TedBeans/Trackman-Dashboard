@@ -21,6 +21,7 @@ export default function Rail({ clubs, dates, latest }: { clubs: Club[]; dates: s
         <Link href="/" {...(path === "/" ? { "aria-current": "page" as const } : {})}>Today</Link>
         <Link href="/range" {...cur("/range")}>Range</Link>
         <Link href="/compare" {...cur("/compare")}>Compare</Link>
+        <Link href="/rounds" {...cur("/rounds")}>Rounds</Link>
         <Link href="/drills" {...cur("/drills")}>Drills</Link>
       </nav>
       <div className="club-head" aria-hidden><span /><span>Club</span><span>Shots</span><span>Off target</span></div>
