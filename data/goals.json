@@ -1,7 +1,12 @@
 [
-  { "id": "5i-hit",   "club": "5 Iron",   "metric": "hit_pct",     "target": 15, "direction": "up",   "title": "5 Iron: hit the target more often",  "note": "Placeholder goal. Tell me yours and I will swap it in." },
-  { "id": "5i-from",  "club": "5 Iron",   "metric": "from_target", "target": 22, "direction": "down", "title": "5 Iron: finish closer to the target", "note": "Placeholder goal." },
-  { "id": "7i-hit",   "club": "7 Iron",   "metric": "hit_pct",     "target": 45, "direction": "up",   "title": "7 Iron: hit the target more often",  "note": "Placeholder goal." },
-  { "id": "dr-carry", "club": "Driver",   "metric": "carry_sd",    "target": 9,  "direction": "down", "title": "Driver: tighter carry distance",      "note": "Placeholder goal." },
-  { "id": "wg-from",  "club": "52 Wedge", "metric": "from_target", "target": 9,  "direction": "down", "title": "52° Wedge: finish closer to the target", "note": "Placeholder goal." }
+  { "id": "dr-carry", "club": "Driver", "metric": "carry",       "target": 245, "direction": "up",   "title": "Driver: carry 245 yds",            "note": "Consistent 245 to 250 carry." },
+  { "id": "dr-sd",    "club": "Driver", "metric": "carry_sd",    "target": 10,  "direction": "down", "title": "Driver: carry spread under 10 yds", "note": "Consistency: tighter spread." },
+  { "id": "dr-spin",  "club": "Driver", "metric": "spin",        "target": 2500,"direction": "down", "title": "Driver: spin under 2,500 rpm",      "note": "Average spin." },
+  { "id": "7i-hit",   "club": "7 Iron", "metric": "hit_pct",     "target": 55,  "direction": "up",   "title": "7 Iron: hit the 171 yd target",      "note": "Starting goal, adjust as you improve." },
+  { "id": "8i-hit",   "club": "8 Iron", "metric": "hit_pct",     "target": 75,  "direction": "up",   "title": "8 Iron: hit the 162 yd target",      "note": "Starting goal." },
+  { "id": "9i-hit",   "club": "9 Iron", "metric": "hit_pct",     "target": 55,  "direction": "up",   "title": "9 Iron: hit the 142 yd target",      "note": "Starting goal." },
+  { "id": "pw-from",  "club": "Pitching Wedge", "metric": "from_target", "target": 5, "direction": "down", "title": "Pitching wedge: within 5 yds of target", "note": "Starting goal." },
+  { "id": "50-from",  "club": "50 Wedge", "metric": "from_target", "target": 6, "direction": "down", "title": "50° wedge: within 6 yds of target", "note": "Starting goal." },
+  { "id": "52-from",  "club": "52 Wedge", "metric": "from_target", "target": 5, "direction": "down", "title": "52° wedge: within 5 yds of target", "note": "Starting goal." },
+  { "id": "58-from",  "club": "58 Wedge", "metric": "from_target", "target": 4, "direction": "down", "title": "58° wedge: within 4 yds of target", "note": "Starting goal." }
 ]

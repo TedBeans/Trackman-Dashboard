@@ -4,37 +4,29 @@ import { drillPlan } from "@/lib/drills";
 import { getData } from "@/lib/data";
 import { METRICS, goalProgress, latestDate, type MetricKey } from "@/lib/stats";
 import { fmt, longDate } from "@/lib/format";
+import DayPlan from "@/components/DayPlan";
+import week from "../../data/week.json";
 import { bagRows } from "@/lib/views";
 
 export default function Today() {
   const { clubs } = getData();
   const date = latestDate();
-  const { plan } = drillPlan();
   const goals = goalProgress();
-  const total = plan.reduce((a, b) => a + b.minutes, 0);
+  const colors = Object.fromEntries(clubs.map((c) => [c.id, c.color]));
   const colorOf = (id?: string) => clubs.find((c) => c.id === id)?.color ?? "var(--line-2)";
   const labelOf = (id: string) => clubs.find((c) => c.id === id)?.label ?? id;
 
   return (
     <div className="stack">
       <header className="page-head" style={{ marginBottom: 20 }}>
-        <h1>Tomorrow&apos;s {total} minutes</h1>
-        <p className="sub">Built from your {longDate(date)} session. The plan leans on the clubs that missed the target most, and rebuilds whenever new data is added.</p>
+        <h1>Your training day</h1>
+        <p className="sub">Gym from 6, simulator from 7:30. Last session logged: {longDate(date)}.</p>
       </header>
 
       <div className="split wide">
         <section className="panel">
-          <div className="timeline" role="list">
-            {plan.map((b, i) => (
-              <div key={i} role="listitem" style={{ flex: b.minutes, borderTopColor: colorOf(b.club) }} title={b.detail}>
-                <b>{b.title}</b><span>{b.minutes} min</span>
-              </div>
-            ))}
-          </div>
-          <ul className="notes" style={{ marginTop: 18 }}>
-            {plan.map((b, i) => <li key={i}><div><b style={{ fontWeight: 600 }}>{b.minutes} min, {b.title}.</b> <span>{b.detail}</span></div></li>)}
-          </ul>
-          <p style={{ marginTop: 16 }}><Link href="/drills" className="measure" style={{ textDecoration: "underline" }}>See every drill</Link></p>
+          <DayPlan days={week.days} colors={colors} />
+          <p style={{ marginTop: 16 }}><Link href="/drills" className="measure" style={{ textDecoration: "underline" }}>See every drill and the full week</Link></p>
         </section>
         <section className="panel">
           <div className="panel-head" style={{ marginBottom: 6 }}><h2>Goals</h2></div>
@@ -53,7 +45,7 @@ export default function Today() {
               </div>
             );
           })}
-          <p className="sub" style={{ fontSize: 12.5, marginTop: 6 }}>These are placeholders. Tell me your real goals and I will replace them.</p>
+          <p className="sub" style={{ fontSize: 12.5, marginTop: 6 }}>Starting goals built from your answers. Tell me when to raise them.</p>
         </section>
       </div>
 

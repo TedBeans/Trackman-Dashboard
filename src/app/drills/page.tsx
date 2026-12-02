@@ -1,3 +1,5 @@
+import DayPlan from "@/components/DayPlan";
+import week from "../../../data/week.json";
 import { drillPlan } from "@/lib/drills";
 import { getData } from "@/lib/data";
 import { METRICS, goalProgress, type MetricKey } from "@/lib/stats";
@@ -5,37 +7,22 @@ import { fmt, longDate } from "@/lib/format";
 
 export default function DrillsPage() {
   const { clubs } = getData();
-  const { date, plan, drills } = drillPlan();
+  const { date, drills } = drillPlan();
   const goals = goalProgress();
   const colorOf = (id?: string) => clubs.find((c) => c.id === id)?.color ?? "var(--line-2)";
   const labelOf = (id: string) => clubs.find((c) => c.id === id)?.label ?? id;
-  const total = plan.reduce((a, b) => a + b.minutes, 0);
+  const colors = Object.fromEntries(clubs.map((c) => [c.id, c.color]));
 
   return (
     <div className="stack">
       <header className="page-head">
         <h1>Drills and goals</h1>
-        <p className="sub">Built from your {longDate(date)} numbers. The plan favors the clubs that missed the target most, and rebuilds every time new data is added.</p>
+        <p className="sub">The weekly schedule is below. The drill ideas further down are picked from your {longDate(date)} numbers.</p>
       </header>
 
       <section className="panel">
-        <div className="panel-head">
-          <h2>Tomorrow&apos;s {total} minutes</h2>
-          <p className="sub">Block widths match the time.</p>
-        </div>
-        <div className="timeline" role="list">
-          {plan.map((b, i) => (
-            <div key={i} role="listitem" style={{ flex: b.minutes, borderTopColor: colorOf(b.club) }} title={b.detail}>
-              <b>{b.title}</b>
-              <span>{b.minutes} min</span>
-            </div>
-          ))}
-        </div>
-        <ul className="notes" style={{ marginTop: 18 }}>
-          {plan.map((b, i) => (
-            <li key={i}><div><b style={{ fontWeight: 600 }}>{b.minutes} min, {b.title}.</b> <span>{b.detail}</span></div></li>
-          ))}
-        </ul>
+        <div className="panel-head"><h2>Your week</h2></div>
+        <DayPlan days={week.days} colors={colors} />
       </section>
 
       <div className="grid-2">

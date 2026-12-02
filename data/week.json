@@ -1,0 +1,108 @@
+{
+  "days": [
+    {
+      "key": "Mon", "name": "Monday", "theme": "Driver and 7 iron",
+      "gym": [
+        { "min": 10, "title": "Mobility warm-up", "detail": "Hips, upper back and shoulders: 90/90 hip switches, thoracic rotations, band pull-aparts." },
+        { "min": 25, "title": "Lift: lower body and core", "detail": "Goblet squat or leg press, Romanian deadlift, split squat, plank. 3 sets each, stop 2 reps short of failure." },
+        { "min": 20, "title": "Treadmill", "detail": "Uphill walk, 8 to 12% incline, steady pace. Hold a pace where you can still talk." },
+        { "min": 5, "title": "Cool down", "detail": "Stretch calves and hips, drink water, head out." }
+      ],
+      "sim": [
+        { "min": 10, "title": "Warm-up", "detail": "58° and 52° half swings, then 9i, 7i. Easy tempo, no scoring.", "club": "58 Wedge" },
+        { "min": 30, "title": "Driver: carry and spin", "detail": "10 shots at 90% effort, 10 at full. Goal is 245 to 250 carry with spin under 2,500. Change one thing at a time (tee height, ball position) and write down what it did.", "club": "Driver" },
+        { "min": 20, "title": "7 iron: 171 yd target", "detail": "5 shots at target, 5 ten yards short, 5 ten yards long, then 5 more at target. Compare the first 5 to the last 5.", "club": "7 Iron" },
+        { "min": 15, "title": "9 iron: 142 yd target", "detail": "10 shots at target. Count the ones that finish inside your hit radius.", "club": "9 Iron" },
+        { "min": 15, "title": "Wedge finish", "detail": "52° at 100 yds, 5 shots. Then 58° at 72 yds, 5 shots.", "club": "52 Wedge" }
+      ]
+    },
+    {
+      "key": "Tue", "name": "Tuesday", "theme": "Iron accuracy",
+      "gym": [
+        { "min": 10, "title": "Mobility warm-up", "detail": "Cat-cow, open books, shoulder circles, hip flexor stretch." },
+        { "min": 25, "title": "Lift: upper body", "detail": "Dumbbell bench or push-ups, one-arm row, face pull, overhead press light. 3 sets each." },
+        { "min": 18, "title": "Treadmill", "detail": "Uphill walk, 8 to 12% incline." },
+        { "min": 7, "title": "Cool down", "detail": "Chest and lat stretches, drink water." }
+      ],
+      "sim": [
+        { "min": 10, "title": "Warm-up", "detail": "58° half swings, then PW, 9i, 8i.", "club": "58 Wedge" },
+        { "min": 25, "title": "5 iron and 4 hybrid", "detail": "Hit 10 of each at 194 yds. These are the clubs you hit least, so the point is a clean strike, not distance.", "club": "5 Iron" },
+        { "min": 20, "title": "8 iron: 162 yd target", "detail": "5 at target, 5 short, 5 long, 5 at target.", "club": "8 Iron" },
+        { "min": 20, "title": "9 iron: 142 yd target", "detail": "Same ladder. Write down your average distance from target for each set.", "club": "9 Iron" },
+        { "min": 15, "title": "7 iron check", "detail": "10 shots at 171. Compare your hit % to Monday.", "club": "7 Iron" }
+      ]
+    },
+    {
+      "key": "Wed", "name": "Wednesday", "theme": "Wedges",
+      "gym": [
+        { "min": 10, "title": "Mobility warm-up", "detail": "Hip openers, glute bridges, thoracic rotations." },
+        { "min": 20, "title": "Lift: rotation and glutes", "detail": "Pallof press, cable or band rotations, glute bridge, side plank. Lighter day." },
+        { "min": 20, "title": "Treadmill", "detail": "Uphill walk, a little steeper if it feels easy." },
+        { "min": 10, "title": "Stretch", "detail": "Hips, hamstrings, lower back." }
+      ],
+      "sim": [
+        { "min": 10, "title": "Warm-up", "detail": "58° half swings, then 52°.", "club": "58 Wedge" },
+        { "min": 15, "title": "Pitching wedge: 130 yd target", "detail": "10 shots at target.", "club": "Pitching Wedge" },
+        { "min": 20, "title": "50° wedge: 117 yd target", "detail": "5 at target, then 5 at 105, then 5 at 125.", "club": "50 Wedge" },
+        { "min": 20, "title": "52° wedge: 100 yd target", "detail": "Same ladder: 100, 90, 110.", "club": "52 Wedge" },
+        { "min": 25, "title": "58° wedge: 72 yd target", "detail": "Hit 72, 60 and 50 yds, 5 each. Short game is where distance control pays off fastest.", "club": "58 Wedge" }
+      ]
+    },
+    {
+      "key": "Thu", "name": "Thursday", "theme": "Driver and long clubs",
+      "gym": [
+        { "min": 10, "title": "Mobility warm-up", "detail": "Hip switches, thoracic rotations, band pull-aparts." },
+        { "min": 25, "title": "Lift: lower body", "detail": "Trap-bar or kettlebell deadlift, walking lunges, calf raises, dead bug." },
+        { "min": 18, "title": "Treadmill", "detail": "Uphill walk, 8 to 12% incline." },
+        { "min": 7, "title": "Cool down", "detail": "Calves, hips, hamstrings." }
+      ],
+      "sim": [
+        { "min": 10, "title": "Warm-up", "detail": "58° and 52° half swings, then 7i.", "club": "58 Wedge" },
+        { "min": 30, "title": "Driver: tighten the window", "detail": "10 shots at 80% effort, 10 at full. Keep the tempo the same. You want every shot between 235 and 255.", "club": "Driver" },
+        { "min": 20, "title": "4 hybrid: 196 yd target", "detail": "10 shots at target.", "club": "4 Hybrid" },
+        { "min": 20, "title": "5 iron: 194 yd target", "detail": "10 shots at target.", "club": "5 Iron" },
+        { "min": 10, "title": "Driver finish", "detail": "5 more drives, full effort. Compare to the first set.", "club": "Driver" }
+      ]
+    },
+    {
+      "key": "Fri", "name": "Friday", "theme": "Random club challenge",
+      "gym": [
+        { "min": 10, "title": "Mobility warm-up", "detail": "Cat-cow, open books, shoulder circles." },
+        { "min": 25, "title": "Lift: pull and shoulders", "detail": "Lat pulldown or band pull, rear delt fly, light overhead press, farmer carry." },
+        { "min": 18, "title": "Treadmill", "detail": "Uphill walk, 8 to 12% incline." },
+        { "min": 7, "title": "Cool down", "detail": "Lats, chest, hip flexors." }
+      ],
+      "sim": [
+        { "min": 10, "title": "Warm-up", "detail": "58° half swings, then PW, 9i, 7i.", "club": "58 Wedge" },
+        { "min": 30, "title": "Random club challenge", "detail": "Change club every shot: PW, 9i, 8i, 7i, 52°, 50°, 58° in any order. Set that club's target distance first and write down how close you finished. This is what the course asks.", "club": "9 Iron" },
+        { "min": 20, "title": "Driver", "detail": "10 drives at full effort, no changes between shots.", "club": "Driver" },
+        { "min": 30, "title": "Wedge distance ladder", "detail": "50°, 52°, 58°: three shots at each of three distances. Aim for a different carry on each swing length.", "club": "52 Wedge" }
+      ]
+    },
+    {
+      "key": "Sat", "name": "Saturday", "theme": "Play 18",
+      "gym": [
+        { "min": 10, "title": "Mobility warm-up", "detail": "Hips, upper back, shoulders." },
+        { "min": 20, "title": "Lift: full body circuit", "detail": "Goblet squat, push-up, row, glute bridge. Easy weights, round the clock." },
+        { "min": 20, "title": "Treadmill", "detail": "Uphill walk." },
+        { "min": 10, "title": "Stretch", "detail": "Whole body. Round day, save your energy." }
+      ],
+      "sim": [
+        { "min": 10, "title": "Warm-up", "detail": "58° and 52° half swings, then 7i, then 5 drives." },
+        { "min": 80, "title": "Play 18 on the sim", "detail": "Log fairways, greens and the clubs that cost you. Send me the scorecard and round insights from the app and I will track them." }
+      ]
+    },
+    {
+      "key": "Sun", "name": "Sunday", "theme": "Second round or weakest club",
+      "gym": [
+        { "min": 15, "title": "Mobility", "detail": "Longer session: hips, thoracic spine, shoulders. No lifting today." },
+        { "min": 20, "title": "Treadmill", "detail": "Easy uphill walk." },
+        { "min": 25, "title": "Free", "detail": "Rest, eat, get ready." }
+      ],
+      "sim": [
+        { "min": 10, "title": "Warm-up", "detail": "58° and 52° half swings, then 7i." },
+        { "min": 80, "title": "Play 18 or work your weakest club", "detail": "Play a second round if you want one this week. Otherwise spend the time on whichever club had the lowest hit % this week." }
+      ]
+    }
+  ]
+}

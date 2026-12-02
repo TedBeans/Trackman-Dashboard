@@ -130,6 +130,8 @@ export function goalProgress() {
     // 0..1 progress from first logged value toward the target
     let pct = NaN;
     if (!Number.isNaN(current) && !Number.isNaN(first) && first !== g.target) pct = Math.max(0, Math.min(1, (current - first) / (g.target - first)));
+    // Already past the target on day one: the bar is all or nothing.
+    if (!Number.isNaN(first) && (g.direction === "up" ? first >= g.target : first <= g.target)) pct = met ? 1 : 0;
     if (met) pct = 1;
     return { goal: g, current, first, met, pct };
   });
