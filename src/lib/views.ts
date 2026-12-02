@@ -1,5 +1,5 @@
 import { getData } from "./data";
-import { clubStats } from "./stats";
+import { clubStats, goodFlags } from "./stats";
 
 /** Rows for the bag ladder on one day. */
 export function ladderRows(date: string) {
@@ -8,6 +8,6 @@ export function ladderRows(date: string) {
     const s = clubStats(date, c.id);
     if (!s) return [];
     const mine = shots.filter((x) => x.date === date && x.club === c.id);
-    return [{ id: c.id, label: c.label, color: c.color, carries: mine.map((x) => x.carry), totals: mine.map((x) => x.total), target: s.target, hitPct: s.hitPct, fromTarget: s.fromTarget }];
+    return [{ id: c.id, label: c.label, color: c.color, good: goodFlags(mine), carries: mine.map((x) => x.carry), totals: mine.map((x) => x.total), target: s.target, hitPct: s.hitPct, fromTarget: s.fromTarget }];
   });
 }

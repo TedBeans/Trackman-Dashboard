@@ -5,6 +5,7 @@ export type LadderRow = {
   id: string;
   label: string;
   color: string;
+  good: boolean[];
   carries: number[];
   totals: number[];
   target: number | null;
@@ -41,15 +42,17 @@ export default function BagLadder({ rows }: { rows: LadderRow[] }) {
   const H = TOP + rows.length * ROW + 6;
   const ticks = Array.from({ length: max / 50 + 1 }, (_, i) => i * 50);
 
-  const avgs = rows.map((r) => mean(pick(r)));
+  const goodVals = (r: LadderRow) => pick(r).filter((_, k) => r.good[k]);
+  const avgs = rows.map((r) => mean(goodVals(r)));
   const h = hover !== null ? rows[hover] : null;
 
   return (
     <div>
       <div className="panel-head" style={{ marginBottom: 6 }}>
         <div className="legend-row" style={{ margin: 0 }}>
-          <span><i className="key-dot" /> Each shot</span>
-          <span><svg width="14" height="14"><circle cx="7" cy="7" r="5.5" fill="var(--text)" stroke="var(--panel)" strokeWidth="2" /></svg> Average</span>
+          <span><i className="key-dot" /> Good shot</span>
+          <span><svg width="14" height="14"><circle cx="7" cy="7" r="3" fill="var(--faint)" fillOpacity="0.35" /></svg> Left out</span>
+          <span><svg width="14" height="14"><circle cx="7" cy="7" r="5.5" fill="var(--text)" stroke="var(--panel)" strokeWidth="2" /></svg> Average of good shots</span>
           <span><i className="key-diamond" /> Target distance</span>
         </div>
         <div className="seg" role="group" aria-label="Distance measure">
@@ -77,7 +80,8 @@ export default function BagLadder({ rows }: { rows: LadderRow[] }) {
           {rows.map((r, i) => {
             const cy = TOP + i * ROW + ROW / 2;
             const vals = pick(r);
-            const lo = Math.min(...vals), up = Math.max(...vals);
+            const gv = goodVals(r);
+            const lo = Math.min(...gv), up = Math.max(...gv);
             const gap = i < rows.length - 1 ? avgs[i] - avgs[i + 1] : null;
             const dim = hover !== null && hover !== i;
             return (
@@ -86,7 +90,7 @@ export default function BagLadder({ rows }: { rows: LadderRow[] }) {
                 <circle cx={LEFT - 8} cy={cy} r={4} fill={r.color} />
                 <line x1={x(lo)} x2={x(up)} y1={cy} y2={cy} stroke={r.color} strokeOpacity={0.35} strokeWidth={2} strokeLinecap="round" />
                 {vals.map((v, k) => (
-                  <circle key={k} cx={x(v)} cy={cy + ((k % 5) - 2) * 2.2} r={3} fill={r.color} fillOpacity={0.55} />
+                  <circle key={k} cx={x(v)} cy={cy + ((k % 5) - 2) * 2.2} r={3} fill={r.color} fillOpacity={r.good[k] ? 0.6 : 0.14} />
                 ))}
                 {r.target !== null && (
                   <rect x={x(r.target) - 5} y={cy - 5} width={10} height={10} transform={`rotate(45 ${x(r.target)} ${cy})`} fill="none" stroke="var(--chalk)" strokeWidth={1.75} />
@@ -102,9 +106,9 @@ export default function BagLadder({ rows }: { rows: LadderRow[] }) {
         {h && hover !== null && (
           <div className="tip" style={{ left: `${(x(avgs[hover]) / W) * 100}%`, top: `${((TOP + hover * ROW + ROW / 2) / H) * 100}%` }}>
             <b>{h.label}</b>
-            <div><span>Shots</span><span>{h.carries.length}</span></div>
+            <div><span>Good shots</span><span>{goodVals(h).length} of {h.carries.length}</span></div>
             <div><span>Average {mode}</span><span>{avgs[hover].toFixed(1)} yds</span></div>
-            <div><span>Range</span><span>{Math.min(...pick(h)).toFixed(0)}–{Math.max(...pick(h)).toFixed(0)}</span></div>
+            <div><span>Good range</span><span>{Math.min(...goodVals(h)).toFixed(0)}–{Math.max(...goodVals(h)).toFixed(0)}</span></div>
             {h.target !== null && <div><span>Target</span><span>{h.target} yds</span></div>}
             {h.hitPct !== null && <div><span>Hit</span><span>{h.hitPct}%</span></div>}
             {h.fromTarget !== null && <div><span>From target</span><span>{h.fromTarget.toFixed(1)} yds</span></div>}

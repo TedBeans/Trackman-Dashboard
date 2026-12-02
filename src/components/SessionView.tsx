@@ -3,7 +3,7 @@ import BagLadder from "./BagLadder";
 import ClubTable from "./ClubTable";
 import TrendPanel from "./TrendPanel";
 import { getData } from "@/lib/data";
-import { clubStats, previousDate, sessionStats } from "@/lib/stats";
+import { clubStats, goodFlags, previousDate, sessionStats } from "@/lib/stats";
 import { buildMetrics } from "@/lib/trend";
 import { fmt, longDate } from "@/lib/format";
 
@@ -24,7 +24,7 @@ export default function SessionView({ date }: { date: string }) {
     const mine = shots.filter((x) => x.date === date && x.club === s.club);
     return {
       id: meta.id, label: meta.label, color: meta.color,
-      carries: mine.map((x) => x.carry), totals: mine.map((x) => x.total),
+      good: goodFlags(mine), carries: mine.map((x) => x.carry), totals: mine.map((x) => x.total),
       target: s.target, hitPct: s.hitPct, fromTarget: s.fromTarget,
     };
   });
@@ -88,7 +88,7 @@ export default function SessionView({ date }: { date: string }) {
       <section className="panel">
         <div className="panel-head">
           <h2>Your bag, by distance</h2>
-          <p className="sub">Longest club on top. Hover a row for the numbers.</p>
+          <p className="sub">Longest club on top. Averages use only your good shots: carry, spin and roll-out all close to that club's norm. Faded dots were left out.</p>
         </div>
         <BagLadder rows={ladder} />
       </section>

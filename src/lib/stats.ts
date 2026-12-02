@@ -134,3 +134,25 @@ export function goalProgress() {
     return { goal: g, current, first, met, pct };
   });
 }
+
+/**
+ * Flags the "good" shots in a set of shots for one club: carry, spin and roll-out
+ * (total minus carry) must all sit near that club's own median. Self-calibrating,
+ * so no hand-set targets. Fewer than 5 shots: everything counts.
+ */
+export const GOOD = { carryPct: 0.08, spinPct: 0.25, rollMin: 8, rollPct: 0.6 };
+export function goodFlags(rows: Shot[]): boolean[] {
+  if (rows.length < 5) return rows.map(() => true);
+  const med = (a: number[]) => quantile(a, 0.5);
+  const mc = med(rows.map((r) => r.carry));
+  const spins = rows.map((r) => r.spin).filter((v): v is number => v !== null);
+  const ms = spins.length >= 3 ? med(spins) : null;
+  const rolls = rows.map((r) => r.total - r.carry);
+  const mr = med(rolls);
+  return rows.map((r, i) => {
+    if (Math.abs(r.carry - mc) > mc * GOOD.carryPct) return false;
+    if (ms !== null && r.spin !== null && Math.abs(r.spin - ms) > ms * GOOD.spinPct) return false;
+    if (Math.abs(rolls[i] - mr) > Math.max(GOOD.rollMin, Math.abs(mr) * GOOD.rollPct)) return false;
+    return true;
+  });
+}
