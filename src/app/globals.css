@@ -302,3 +302,12 @@ circle.dmap-target { stroke-dasharray: none; }
   .sub { font-size: 14px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* ---------- dispersion map layout: distance up the page ---------- */
+.dmap-layout { display: grid; grid-template-columns: minmax(0, 560px) minmax(0, 1fr); gap: 32px; align-items: start; }
+.dmap-info { display: grid; gap: 22px; }
+.dmap-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 24px; }
+.dmap svg { max-width: 640px; }
+@media (max-width: 960px) {
+  .dmap-layout { grid-template-columns: 1fr; gap: 16px; }
+}
