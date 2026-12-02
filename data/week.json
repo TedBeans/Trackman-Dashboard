@@ -189,8 +189,8 @@
         },
         {
           "min": 25,
-          "title": "Lift: glutes and core",
-          "detail": "Dumbbell Romanian deadlift, split squat or lunge, glute bridge, Pallof press (new: hip power and a stable core are what turn into clubhead speed). 3 sets each."
+          "title": "Lift: chest and shoulders",
+          "detail": "Chest press, shoulder press, plus band pull-aparts or face pulls (new: they balance all the pressing and protect your shoulders in the swing). 3 sets each, stop 2 reps short of failure."
         },
         {
           "min": 15,
@@ -200,7 +200,7 @@
         {
           "min": 10,
           "title": "Cool down",
-          "detail": "Glutes, hamstrings, hips."
+          "detail": "Stretch what you worked, drink water."
         }
       ],
       "sim": [
@@ -248,8 +248,8 @@
         },
         {
           "min": 25,
-          "title": "Lift: upper body mix",
-          "detail": "Chest press, lat pulldown, light shoulder press, cable woodchop (new: rotation is the swing). 3 sets each, a bit lighter than Monday and Wednesday."
+          "title": "Lift: legs",
+          "detail": "Leg press, leg extension, plus a seated or lying leg curl (new: your hamstrings and glutes drive the downswing, and the extension only works the front of the leg). 3 sets each."
         },
         {
           "min": 15,
@@ -259,7 +259,7 @@
         {
           "min": 10,
           "title": "Cool down",
-          "detail": "Chest, lats, shoulders."
+          "detail": "Quads, hamstrings, calves."
         }
       ],
       "sim": [
