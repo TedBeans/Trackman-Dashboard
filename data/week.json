@@ -301,9 +301,15 @@
           "detail": "58\u00b0 and 52\u00b0 half swings, then 7i, then 5 drives."
         },
         {
-          "min": 80,
+          "min": 50,
           "title": "Play 18 on the sim",
-          "detail": "Log fairways, greens and the clubs that cost you. Send me the scorecard and round insights from the app and I will track them."
+          "detail": "Log fairways, greens and the clubs that cost you. Send me the scorecard and round stats from the app and I will track them."
+        },
+        {
+          "min": 30,
+          "title": "Fix what cost you strokes",
+          "detail": "Take the clubs behind your worst holes from the round and hit them at their target distances. Par 3s first: 9i, 8i and 7i at 142, 162 and 171.",
+          "club": "9 Iron"
         }
       ]
     },
@@ -319,9 +325,14 @@
           "detail": "58\u00b0 and 52\u00b0 half swings, then 7i."
         },
         {
-          "min": 80,
-          "title": "Play 18 or work your weakest club",
-          "detail": "Play a second round if you want one this week. Otherwise spend the time on whichever club had the lowest hit % this week."
+          "min": 50,
+          "title": "Play 18 (optional second round)",
+          "detail": "Play a second round if you want one this week. Skip it and the time goes to the next block."
+        },
+        {
+          "min": 30,
+          "title": "Weakest club",
+          "detail": "Pick the club with the lowest hit % this week and hit 45 shots at its target distance."
         }
       ]
     }
