@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useId, useState } from "react";
 
 export type MapShot = { n: number; carry: number; total: number; sideCarry: number | null; sideTotal: number | null };
 
@@ -20,7 +20,7 @@ const sd = (a: number[]) => { const m = mean(a); return Math.sqrt(mean(a.map((v)
 const niceStep = (span: number) => (span <= 60 ? 5 : span <= 140 ? 10 : 25);
 
 export default function DispersionMap({ shots, color, label, target, title, compact }: Props) {
-  const cid = `clip-${label.replace(/\W/g, "")}`;
+  const cid = `clip-${useId().replace(/\W/g, "")}`;
   const [mode, setMode] = useState<"carry" | "total">("carry");
   const [hover, setHover] = useState<number | null>(null);
 

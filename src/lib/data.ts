@@ -55,7 +55,7 @@ export type Goal = {
 
 // One color per club, in fixed order. The hex values live in globals.css as --c0..--c6 so each theme can
 // carry a palette validated against its own surface.
-const CLUB_COLORS = ["var(--c0)", "var(--c1)", "var(--c2)", "var(--c3)", "var(--c4)", "var(--c5)", "var(--c6)"];
+const CLUB_COLORS = ["var(--c0)", "var(--c1)", "var(--c2)", "var(--c3)", "var(--c4)", "var(--c5)", "var(--c6)", "var(--c7)", "var(--c8)", "var(--c9)"];
 
 const root = process.cwd();
 const read = (rel: string) => fs.readFileSync(path.join(/*turbopackIgnore: true*/ root, rel), "utf8");
@@ -73,9 +73,9 @@ function parseCsv(text: string): Record<string, string>[] {
 let cache: ReturnType<typeof load> | null = null;
 
 function load() {
-  const clubs: ClubMeta[] = (JSON.parse(read("data/clubs.json")) as Omit<ClubMeta, "color">[]).map((c, i) => ({
+  const clubs: ClubMeta[] = (JSON.parse(read("data/clubs.json")) as (Omit<ClubMeta, "color"> & { swatch?: number })[]).map((c, i) => ({
     ...c,
-    color: CLUB_COLORS[i % CLUB_COLORS.length],
+    color: CLUB_COLORS[(c.swatch ?? i) % CLUB_COLORS.length],
   }));
 
   const shots: Shot[] = parseCsv(read("data/shots.csv")).map((r) => ({
