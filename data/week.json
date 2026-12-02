@@ -7,23 +7,23 @@
       "gym": [
         {
           "min": 10,
-          "title": "Mobility warm-up",
-          "detail": "Hips, upper back and shoulders: 90/90 hip switches, thoracic rotations, band pull-aparts."
+          "title": "Water row and mobility",
+          "detail": "5 min easy on the water rower, then 5 min of hip switches, thoracic rotations and band pull-aparts."
         },
         {
           "min": 25,
-          "title": "Lift: lower body and core",
-          "detail": "Goblet squat or leg press, Romanian deadlift, split squat, plank. 3 sets each, stop 2 reps short of failure."
+          "title": "Lift: chest and shoulders",
+          "detail": "Chest press, shoulder press, plus band pull-aparts or face pulls (new: they balance all the pressing and protect your shoulders in the swing). 3 sets each, stop 2 reps short of failure."
         },
         {
-          "min": 20,
+          "min": 15,
           "title": "Treadmill",
-          "detail": "Uphill walk, 8 to 12% incline, steady pace. Hold a pace where you can still talk."
+          "detail": "Uphill walk at 3.2 mph and 10.5\u00b0 incline, 15 min."
         },
         {
-          "min": 5,
+          "min": 10,
           "title": "Cool down",
-          "detail": "Stretch calves and hips, drink water, head out."
+          "detail": "Stretch what you worked, drink water."
         }
       ],
       "sim": [
@@ -66,23 +66,23 @@
       "gym": [
         {
           "min": 10,
-          "title": "Mobility warm-up",
-          "detail": "Cat-cow, open books, shoulder circles, hip flexor stretch."
+          "title": "Water row and mobility",
+          "detail": "5 min easy on the water rower, then 5 min of hip switches, thoracic rotations and band pull-aparts."
         },
         {
           "min": 25,
-          "title": "Lift: upper body",
-          "detail": "Dumbbell bench or push-ups, one-arm row, face pull, overhead press light. 3 sets each."
+          "title": "Lift: legs",
+          "detail": "Leg press, leg extension, plus a seated or lying leg curl (new: your hamstrings and glutes drive the downswing, and the extension only works the front of the leg). 3 sets each."
         },
         {
-          "min": 18,
+          "min": 15,
           "title": "Treadmill",
-          "detail": "Uphill walk, 8 to 12% incline."
+          "detail": "Uphill walk at 3.2 mph and 10.5\u00b0 incline, 15 min."
         },
         {
-          "min": 7,
+          "min": 10,
           "title": "Cool down",
-          "detail": "Chest and lat stretches, drink water."
+          "detail": "Quads, hamstrings, calves."
         }
       ],
       "sim": [
@@ -125,23 +125,23 @@
       "gym": [
         {
           "min": 10,
-          "title": "Mobility warm-up",
-          "detail": "Hip openers, glute bridges, thoracic rotations."
+          "title": "Water row and mobility",
+          "detail": "5 min easy on the water rower, then 5 min of hip switches, thoracic rotations and band pull-aparts."
         },
         {
-          "min": 20,
-          "title": "Lift: rotation and glutes",
-          "detail": "Pallof press, cable or band rotations, glute bridge, side plank. Lighter day."
+          "min": 25,
+          "title": "Lift: back",
+          "detail": "Lat pulldown, plus a seated cable row and a rear delt fly (new: upper back strength helps posture and keeps the club on plane). 3 sets each."
         },
         {
-          "min": 20,
+          "min": 15,
           "title": "Treadmill",
-          "detail": "Uphill walk, a little steeper if it feels easy."
+          "detail": "Uphill walk at 3.2 mph and 10.5\u00b0 incline, 15 min."
         },
         {
           "min": 10,
-          "title": "Stretch",
-          "detail": "Hips, hamstrings, lower back."
+          "title": "Cool down",
+          "detail": "Lats and upper back."
         }
       ],
       "sim": [
@@ -184,23 +184,23 @@
       "gym": [
         {
           "min": 10,
-          "title": "Mobility warm-up",
-          "detail": "Hip switches, thoracic rotations, band pull-aparts."
+          "title": "Water row and mobility",
+          "detail": "5 min easy on the water rower, then 5 min of hip switches, thoracic rotations and band pull-aparts."
         },
         {
           "min": 25,
-          "title": "Lift: lower body",
-          "detail": "Trap-bar or kettlebell deadlift, walking lunges, calf raises, dead bug."
+          "title": "Lift: glutes and core",
+          "detail": "Dumbbell Romanian deadlift, split squat or lunge, glute bridge, Pallof press (new: hip power and a stable core are what turn into clubhead speed). 3 sets each."
         },
         {
-          "min": 18,
+          "min": 15,
           "title": "Treadmill",
-          "detail": "Uphill walk, 8 to 12% incline."
+          "detail": "Uphill walk at 3.2 mph and 10.5\u00b0 incline, 15 min."
         },
         {
-          "min": 7,
+          "min": 10,
           "title": "Cool down",
-          "detail": "Calves, hips, hamstrings."
+          "detail": "Glutes, hamstrings, hips."
         }
       ],
       "sim": [
@@ -243,23 +243,23 @@
       "gym": [
         {
           "min": 10,
-          "title": "Mobility warm-up",
-          "detail": "Cat-cow, open books, shoulder circles."
+          "title": "Water row and mobility",
+          "detail": "5 min easy on the water rower, then 5 min of hip switches, thoracic rotations and band pull-aparts."
         },
         {
           "min": 25,
-          "title": "Lift: pull and shoulders",
-          "detail": "Lat pulldown or band pull, rear delt fly, light overhead press, farmer carry."
+          "title": "Lift: upper body mix",
+          "detail": "Chest press, lat pulldown, light shoulder press, cable woodchop (new: rotation is the swing). 3 sets each, a bit lighter than Monday and Wednesday."
         },
         {
-          "min": 18,
+          "min": 15,
           "title": "Treadmill",
-          "detail": "Uphill walk, 8 to 12% incline."
+          "detail": "Uphill walk at 3.2 mph and 10.5\u00b0 incline, 15 min."
         },
         {
-          "min": 7,
+          "min": 10,
           "title": "Cool down",
-          "detail": "Lats, chest, hip flexors."
+          "detail": "Chest, lats, shoulders."
         }
       ],
       "sim": [
