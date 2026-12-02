@@ -38,11 +38,12 @@ export default function RoundsPage() {
           const hs = holes.filter((h) => h.par === p);
           return { p, n: hs.length, over: sum(hs.map((h) => h.score - h.par)) };
         });
+        const maxOver = Math.max(1, ...byPar.map((b) => Math.abs(b.over)));
         const worst = [...byPar].sort((a, b) => b.over / b.n - a.over / a.n)[0];
         const s = r.stats;
-        const tiles: { l: string; v: string; u?: string; avg: string; better: boolean | null }[] = [
+        const tiles: { l: string; v: string; u?: string; avg: string; extra?: string; better: boolean | null }[] = [
           { l: "Fairways hit", v: `${s.fairways.value}`, u: "%", avg: `${s.fairways.avg}%`, better: s.fairways.value > s.fairways.avg },
-          { l: "Average drive", v: s.avgDrive.value.toFixed(1), u: "yds", avg: `${s.avgDrive.avg} yds`, better: s.avgDrive.value > s.avgDrive.avg },
+          { l: "Average drive", v: s.avgDrive.value.toFixed(1), u: "yds", avg: `${s.avgDrive.avg} yds`, extra: `Longest ${s.longestDrive} yds`, better: s.avgDrive.value > s.avgDrive.avg },
           { l: "Greens in regulation", v: `${s.gir.value}`, u: "%", avg: `${s.gir.avg}%`, better: null },
           { l: "Scrambling", v: `${s.scrambling.value}`, u: "%", avg: `${s.scrambling.avg}%`, better: s.scrambling.value > s.scrambling.avg },
           { l: "Putts", v: `${s.putts.value}`, avg: `${s.putts.avg}`, better: s.putts.value < s.putts.avg },
@@ -66,12 +67,25 @@ export default function RoundsPage() {
                   <div className="v" style={t.better === null ? undefined : { color: t.better ? "var(--good)" : "var(--bad)" }}>{t.v}{t.u && <small>{t.u}</small>}</div>
                   <div className="l">{t.l}</div>
                   <div className="l" style={{ fontSize: 12 }}>App average {t.avg}</div>
+                  {t.extra && <div className="l" style={{ fontSize: 12 }}>{t.extra}</div>}
                 </div>
               ))}
             </div>
-            <p className="sub" style={{ margin: "14px 0 0" }}>
-              Longest drive {s.longestDrive} yds. Scoring by hole type: {byPar.map((b) => `par ${b.p}s ${toPar(b.over)} over ${b.n} holes`).join(", ")}. Biggest cost: par {worst.p}s.
-            </p>
+            <h3 style={{ margin: "22px 0 10px", fontSize: 14, fontWeight: 600 }}>Strokes over par by hole type</h3>
+            <div style={{ display: "grid", gap: 10 }}>
+              {byPar.map((b) => {
+                const w = Math.min(100, (Math.abs(b.over) / maxOver) * 100);
+                const bad = b.over > 0;
+                return (
+                  <div key={b.p} style={{ display: "grid", gridTemplateColumns: "64px 1fr 44px", alignItems: "center", gap: 12 }}>
+                    <span style={{ fontWeight: b === worst ? 650 : 500 }}>Par {b.p}s</span>
+                    <div className="bar" aria-hidden><i style={{ width: `${Math.max(w, b.over === 0 ? 0 : 3)}%`, background: bad ? "var(--bad)" : "var(--good)" }} /></div>
+                    <span style={{ textAlign: "right", fontWeight: 600, color: bad ? "var(--bad)" : b.over < 0 ? "var(--good)" : "var(--muted)" }}>{toPar(b.over)}</span>
+                  </div>
+                );
+              })}
+            </div>
+            <p className="sub" style={{ fontSize: 12.5, margin: "8px 0 0" }}>Each type is 6 holes.</p>
             <div className="table-wrap" style={{ marginTop: 14 }}>
               <table>
                 <thead><tr><th>Hole</th>{holes.map((h) => <th key={h.hole} style={{ textAlign: "center" }}>{h.hole}</th>)}</tr></thead>

@@ -257,7 +257,7 @@ circle.dmap-target { stroke-dasharray: none; }
 .goal .val small { color: var(--muted); font-weight: 500; }
 
 @media (max-width: 960px) {
-  .shell { grid-template-columns: 1fr; }
+  .shell { grid-template-columns: minmax(0, 1fr); }
   /* top: a sticky strip of club chips. bottom: the main tabs, thumb height. */
   .rail { position: sticky; top: 0; z-index: 20; height: auto; padding: 8px 12px; gap: 0; border-right: 0; border-bottom: 1px solid var(--line); background: var(--bg); }
   .rail-top, .club-head, .rail-plan, .rail-foot { display: none; }
@@ -311,3 +311,7 @@ circle.dmap-target { stroke-dasharray: none; }
 @media (max-width: 960px) {
   .dmap-layout { grid-template-columns: 1fr; gap: 16px; }
 }
+
+.stack > *, .panel { min-width: 0; }
+.table-wrap { max-width: 100%; }
+.shell > * { min-width: 0; }
