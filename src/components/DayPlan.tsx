@@ -54,6 +54,7 @@ export default function DayPlan({ days, colors }: { days: Day[]; colors: Record<
       </div>
       <h2 style={{ marginTop: 16, marginBottom: 2 }}>{day.name}: {day.theme}</h2>
       {day.gym.length > 0 ? <Group title="Gym, 6:00 to 7:00" start={6 * 60} blocks={day.gym} colors={{}} /> : <p className="sub" style={{ marginTop: 14 }}>No gym today.</p>}
+      <p className="sub" style={{ marginTop: 14 }}>Shot counts assume about 2.5 shots a minute.</p>
       <Group title="Simulator, 7:30 to 9:00" start={7 * 60 + 30} blocks={day.sim} colors={colors} />
     </div>
   );
