@@ -66,30 +66,41 @@ export default async function ClubPage({ params }: { params: Promise<{ slug: str
   );
 
   const shotsPanel = (
-    <section className="panel">
-      <h2 style={{ marginBottom: 14 }}>Every shot</h2>
-      <div className="table-wrap">
-        <table>
-            <thead>
-              <tr><th>Shot</th><th>Club mph</th><th>Attack°</th><th>Ball mph</th><th>Launch°</th><th>Spin rpm</th><th>Carry</th><th>Total</th><th>Apex ft</th></tr>
-            </thead>
-            <tbody>
-              {rows.map((r) => {
-                const miss = r.carry < s.carryMedian * 0.8;
-                return (
-                  <tr key={r.shot}>
-                    <td className="num-muted">{r.shot}</td>
-                    <td>{fmt(r.clubSpeed)}</td><td>{fmt(r.attack)}</td><td>{fmt(r.ballSpeed)}</td><td>{fmt(r.launch)}</td>
-                    <td>{fmt(r.spin, 0)}</td>
-                    <td style={miss ? { color: "var(--bad)", fontWeight: 600 } : undefined}>{fmt(r.carry)}</td>
-                    <td>{fmt(r.total)}</td><td>{fmt(r.apex, 0)}</td>
-                  </tr>
-                );
-              })}
-            </tbody>
-        </table>
-      </div>
-    </section>
+    <>
+      {[...clubDates].reverse().map((d) => {
+        const dayRows = shots.filter((x) => x.date === d && x.club === meta.id).sort((a, b) => a.shot - b.shot);
+        const ds = clubStats(d, meta.id)!;
+        return (
+          <section className="panel" key={d}>
+            <div className="panel-head">
+              <h2>{longDate(d)}</h2>
+              <p className="sub">{dayRows.length} shots · median carry {fmt(ds.carryMedian)}</p>
+            </div>
+            <div className="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Shot</th><th>Club mph</th><th>Attack°</th><th>Ball mph</th><th>Launch°</th><th>Spin rpm</th><th>Carry</th><th>Total</th><th>Apex ft</th></tr>
+                </thead>
+                <tbody>
+                  {dayRows.map((r) => {
+                    const miss = r.carry < ds.carryMedian * 0.8;
+                    return (
+                      <tr key={r.shot}>
+                        <td className="num-muted">{r.shot}</td>
+                        <td>{fmt(r.clubSpeed)}</td><td>{fmt(r.attack)}</td><td>{fmt(r.ballSpeed)}</td><td>{fmt(r.launch)}</td>
+                        <td>{fmt(r.spin, 0)}</td>
+                        <td style={miss ? { color: "var(--bad)", fontWeight: 600 } : undefined}>{fmt(r.carry)}</td>
+                        <td>{fmt(r.total)}</td><td>{fmt(r.apex, 0)}</td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        );
+      })}
+    </>
   );
 
   const trend = (
