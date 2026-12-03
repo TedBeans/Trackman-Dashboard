@@ -1,4 +1,5 @@
 import rounds from "../../../data/rounds.json";
+import hcp from "../../../data/handicaps.json";
 import { longDate } from "@/lib/format";
 
 type Hole = { hole: number; par: number; hcp: number; score: number };
@@ -23,6 +24,18 @@ export default function RoundsPage() {
         <h1>Rounds</h1>
         <p className="sub">Simulator rounds from the TrackMan app. Add each one to <code>data/rounds.json</code>.</p>
       </header>
+      <section className="panel">
+        <div className="panel-head">
+          <h2>Handicaps</h2>
+          <p className="sub">As of {longDate(hcp.asOf)}</p>
+        </div>
+        <div className="tiles" style={{ gridTemplateColumns: "repeat(3, minmax(0, 1fr))" }}>
+          <div className="tile"><div className="v">{hcp.ghin.index}</div><div className="l">Official (GHIN)</div><div className="l" style={{ fontSize: 12 }}>Low index {hcp.ghin.low}</div></div>
+          <div className="tile"><div className="v">{hcp.eighteenBirdies.index}</div><div className="l">18Birdies</div><div className="l" style={{ fontSize: 12 }}>{hcp.eighteenBirdies.rounds} rounds, avg {hcp.eighteenBirdies.avgScore}</div></div>
+          <div className="tile"><div className="v">{hcp.trackman.index.toFixed(1)}</div><div className="l">TrackMan</div><div className="l" style={{ fontSize: 12, color: "var(--good)" }}>Down {Math.abs(hcp.trackman.change)}</div></div>
+        </div>
+        <p className="sub" style={{ fontSize: 12.5, margin: "10px 0 0" }}>GHIN counts only rounds posted March 1 to November 14 in Missouri, so it won&apos;t move until spring. 18Birdies counts every round. TrackMan counts simulator rounds only: average {hcp.trackman.avgScore} over your last {hcp.trackman.rounds}.</p>
+      </section>
       {list.map((r) => {
         const holes = r.holes as Hole[];
         const gross = sum(holes.map((h) => h.score));
