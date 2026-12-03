@@ -1,6 +1,29 @@
 {
   "asOf": "2026-12-02",
-  "ghin": { "index": 11.4, "low": 11.3, "lowDate": "2026-11-08", "note": "Official USGA. Only counts rounds posted March 1 to November 14 in Missouri." },
-  "eighteenBirdies": { "index": 10.8, "rounds": 157, "avgScore": 92, "note": "Counts every round, including winter." },
-  "trackman": { "index": 5.0, "change": -1.5, "avgScore": 83.3, "latestScore": 78.0, "rounds": 2, "note": "Simulator rounds only, so it reads lower than a course handicap." }
+  "ghin": {
+    "index": 11.4,
+    "low": 11.3,
+    "lowDate": "2026-11-08",
+    "note": "Official USGA. Only counts rounds posted March 1 to November 14 in Missouri."
+  },
+  "eighteenBirdies": {
+    "index": 10.8,
+    "rounds": 157,
+    "avgScore": 92,
+    "note": "Counts every round, including winter."
+  },
+  "trackman": {
+    "index": 5.0,
+    "change": -1.5,
+    "avgScore": 83.3,
+    "latestScore": 78.0,
+    "rounds": 2,
+    "note": "Simulator rounds only, so it reads lower than a course handicap."
+  },
+  "goal": {
+    "metric": "ghin",
+    "target": 7.0,
+    "start": 11.4,
+    "startDate": "2026-12-02"
+  }
 }

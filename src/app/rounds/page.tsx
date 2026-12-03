@@ -34,6 +34,17 @@ export default function RoundsPage() {
           <div className="tile"><div className="v">{hcp.eighteenBirdies.index}</div><div className="l">18Birdies</div><div className="l" style={{ fontSize: 12 }}>{hcp.eighteenBirdies.rounds} rounds, avg {hcp.eighteenBirdies.avgScore}</div></div>
           <div className="tile"><div className="v">{hcp.trackman.index.toFixed(1)}</div><div className="l">TrackMan</div><div className="l" style={{ fontSize: 12, color: "var(--good)" }}>Down {Math.abs(hcp.trackman.change)}</div></div>
         </div>
+        <div style={{ marginTop: 16 }}>
+          <div style={{ display: "flex", justifyContent: "space-between", fontWeight: 600, marginBottom: 6 }}>
+            <span>Goal: GHIN index {hcp.goal.target.toFixed(1)}</span>
+            <span>{hcp.ghin.index} now</span>
+          </div>
+          <div className="bar" aria-hidden><i style={{ width: `${Math.max(2, Math.min(100, ((hcp.goal.start - hcp.ghin.index) / (hcp.goal.start - hcp.goal.target)) * 100))}%` }} /></div>
+          <div style={{ display: "flex", justifyContent: "space-between", fontSize: 12.5, color: "var(--muted)", marginTop: 6 }}>
+            <span>Start {hcp.goal.start}</span>
+            <span>{(hcp.ghin.index - hcp.goal.target).toFixed(1)} strokes to go</span>
+          </div>
+        </div>
         <p className="sub" style={{ fontSize: 12.5, margin: "10px 0 0" }}>GHIN counts only rounds posted March 1 to November 14 in Missouri, so it won&apos;t move until spring. 18Birdies counts every round. TrackMan counts simulator rounds only: average {hcp.trackman.avgScore} over your last {hcp.trackman.rounds}.</p>
       </section>
       {list.map((r) => {
