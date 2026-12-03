@@ -5,6 +5,7 @@ import { getData } from "@/lib/data";
 import { METRICS, goalProgress, latestDate, type MetricKey } from "@/lib/stats";
 import { fmt, longDate } from "@/lib/format";
 import DayPlan from "@/components/DayPlan";
+import CheckIn from "@/components/CheckIn";
 import week from "../../data/week.json";
 import { bagRows } from "@/lib/views";
 
@@ -22,6 +23,8 @@ export default function Today() {
         <h1>Your training day</h1>
         <p className="sub">Gym from 6, simulator from 7:30. Last session logged: {longDate(date)}.</p>
       </header>
+
+      <CheckIn />
 
       <div className="split wide">
         <section className="panel">
