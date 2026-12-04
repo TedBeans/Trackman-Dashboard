@@ -37,7 +37,7 @@ export default function CheckIn() {
         Check a box and that day&apos;s workout moves to the next day. Days stay as done unless you mark them. Saved on this device.
       </p>
 
-      <Calendar log={log} today={today} sel={sel} onSelect={setSel} />
+      <Calendar log={log} today={today} sel={sel} onSelect={(d) => { setSel(d); window.dispatchEvent(new CustomEvent("tm-select-day", { detail: d })); }} />
       {tracked(sel) && <p style={{ margin: "6px 0 0", fontWeight: 600 }}>{longDay(sel)}: {LABEL[status(log, sel)]}</p>}
     </section>
   );

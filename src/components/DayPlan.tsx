@@ -101,9 +101,21 @@ export default function DayPlan({ days, colors }: { days: Day[]; colors: Record<
     setToday(t);
     setSel(after ? addDays(t, 1) : t);
   }, []);
+  // Tapping a day in the check-in calendar jumps the plan to that day.
+  useEffect(() => {
+    const on = (e: Event) => {
+      const d = (e as CustomEvent<string>).detail;
+      if (!d) return;
+      setSel(d); setEditing(false);
+      requestAnimationFrame(() => document.getElementById("day-plan")?.scrollIntoView({ behavior: "smooth", block: "start" }));
+    };
+    window.addEventListener("tm-select-day", on);
+    return () => window.removeEventListener("tm-select-day", on);
+  }, []);
   if (!today || !sel || !ready) return <p className="sub">Loading your plan…</p>;
 
-  const dates = Array.from({ length: 7 }, (_, i) => addDays(today, i));
+  const week = Array.from({ length: 7 }, (_, i) => addDays(today, i));
+  const dates = week.includes(sel) ? week : sel < today ? [sel, ...week] : [...week, sel].sort();
   const w = dow(sel);
   const gi = gymIndex(log, sel);
   const si = simIndex(log, sel);
@@ -113,7 +125,7 @@ export default function DayPlan({ days, colors }: { days: Day[]; colors: Record<
   const sim = ed.sim ?? days[si].sim;
   const gymStart = ed.gymStart ?? 6 * 60;
   const simStart = ed.simStart ?? 7 * 60 + 30;
-  const label = (d: string, i: number) => (i === 0 ? "Today" : i === 1 ? "Tomorrow" : `${SHORT[dow(d)]} ${parse(d).getDate()}`);
+  const label = (d: string) => (d === today ? "Today" : d === addDays(today, 1) ? "Tomorrow" : `${SHORT[dow(d)]} ${parse(d).getDate()}`);
   const moved: string[] = [];
   if (gi !== null && gi !== w) moved.push(`gym is ${days[gi].name}'s`);
   if (si !== w) moved.push(`sim is ${days[si].name}'s`);
@@ -130,10 +142,10 @@ export default function DayPlan({ days, colors }: { days: Day[]; colors: Record<
   ];
 
   return (
-    <div>
+    <div id="day-plan" style={{ scrollMarginTop: 72 }}>
       <div className="seg" role="group" aria-label="Day" style={{ flexWrap: "wrap" }}>
-        {dates.map((d, i) => (
-          <button key={d} aria-pressed={sel === d} onClick={() => { setSel(d); setEditing(false); }}>{label(d, i)}</button>
+        {dates.map((d) => (
+          <button key={d} aria-pressed={sel === d} onClick={() => { setSel(d); setEditing(false); }}>{label(d)}</button>
         ))}
       </div>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, marginTop: 16 }}>
