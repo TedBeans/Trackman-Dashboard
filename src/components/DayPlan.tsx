@@ -155,6 +155,9 @@ export default function DayPlan({ days, colors }: { days: Day[]; colors: Record<
       {moved.length > 0 && <p className="sub" style={{ margin: "2px 0 0" }}>Moved because of a skipped day: {moved.join(", ")} plan.</p>}
       {changed && <p className="sub" style={{ margin: "2px 0 0" }}>You changed this day. <button style={{ ...small, minHeight: 28, padding: "0 8px" }} onClick={() => reset(sel)}>Reset to plan</button></p>}
 
+      {/* Sessions list in clock order: whichever starts first goes on top. */}
+      <div style={{ display: "flex", flexDirection: "column" }}>
+      <div style={{ order: gym.length > 0 && (sim.length === 0 || gymStart <= simStart) ? 0 : 1 }}>
       {gym.length > 0 ? (
         <>
           <Group title="Gym" start={gymStart} blocks={gym} colors={{}} editing={editing}
@@ -176,6 +179,8 @@ export default function DayPlan({ days, colors }: { days: Day[]; colors: Record<
         </div>
       )}
 
+      </div>
+      <div style={{ order: gym.length > 0 && (sim.length === 0 || gymStart <= simStart) ? 1 : 0 }}>
       <p className="sub" style={{ marginTop: 14 }}>Shot counts assume about 2.5 shots a minute.</p>
       {sim.length > 0 ? (
         <>
@@ -189,6 +194,8 @@ export default function DayPlan({ days, colors }: { days: Day[]; colors: Record<
           {editing && <button style={{ ...small, marginTop: 8 }} onClick={() => patch(sel, { sim: days[si].sim.map((b) => ({ ...b })) })}>Add the sim session back</button>}
         </div>
       )}
+      </div>
+      </div>
     </div>
   );
 }
