@@ -45,7 +45,7 @@ export default function RoundsPage() {
             <span>{(hcp.ghin.index - hcp.goal.target).toFixed(1)} strokes to go</span>
           </div>
         </div>
-        <p className="sub" style={{ fontSize: 12.5, margin: "10px 0 0" }}>GHIN counts only rounds posted March 1 to November 14 in Missouri, so it won&apos;t move until spring. 18Birdies counts every round. TrackMan counts simulator rounds only: average {hcp.trackman.avgScore} over your last {hcp.trackman.rounds}.</p>
+        <p className="sub" style={{ fontSize: 12.5, margin: "10px 0 0" }}>GHIN counts only rounds posted March 1 to November 14 in Missouri, so it won&apos;t move until spring. 18Birdies counts every round. TrackMan counts simulator rounds only: {hcp.trackman.avgScore ? `average ${hcp.trackman.avgScore} over your last ${hcp.trackman.rounds}.` : `based on your last ${hcp.trackman.rounds} rounds.`}</p>
       </section>
       {list.map((r) => {
         const holes = r.holes as Hole[];

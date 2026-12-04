@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-02",
+  "asOf": "2026-12-04",
   "ghin": {
     "index": 11.4,
     "low": 11.3,
@@ -13,11 +13,11 @@
     "note": "Counts every round, including winter."
   },
   "trackman": {
-    "index": 5.0,
+    "index": 3.5,
     "change": -1.5,
-    "avgScore": 83.3,
-    "latestScore": 78.0,
-    "rounds": 2,
+    "avgScore": null,
+    "latestScore": 75.0,
+    "rounds": 3,
     "note": "Simulator rounds only, so it reads lower than a course handicap."
   },
   "goal": {
