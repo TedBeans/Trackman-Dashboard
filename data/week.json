@@ -239,7 +239,7 @@
     {
       "key": "Fri",
       "name": "Friday",
-      "theme": "Random club challenge",
+      "theme": "Par 3 clubs and wedges",
       "gym": [
         {
           "min": 10,
@@ -271,9 +271,9 @@
         },
         {
           "min": 30,
-          "title": "Random club challenge",
-          "detail": "About 70 shots. Change club every shot: PW, 9i, 8i, 7i, 52\u00b0, 50\u00b0, 58\u00b0 in any order. Set that club's target distance first and write down how close you finished. This is what the course asks.",
-          "club": "9 Iron"
+          "title": "Par 3 clubs: 7i, 8i, 9i",
+          "detail": "75 shots, one club at a time: 25 with 9 iron at 142, 25 with 8 iron at 162, 25 with 7 iron at 171. Finish a full set before you switch. Par 3s cost you strokes in both rounds, and these are the clubs you hit into them.",
+          "club": "7 Iron"
         },
         {
           "min": 20,
