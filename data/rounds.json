@@ -6,33 +6,278 @@
     "kind": "Simulator round, stroke play",
     "courseHcp": 0,
     "holes": [
-      { "hole": 1,  "par": 5, "hcp": 5,  "score": 5 },
-      { "hole": 2,  "par": 4, "hcp": 3,  "score": 5 },
-      { "hole": 3,  "par": 4, "hcp": 11, "score": 4 },
-      { "hole": 4,  "par": 3, "hcp": 13, "score": 4 },
-      { "hole": 5,  "par": 4, "hcp": 7,  "score": 3 },
-      { "hole": 6,  "par": 3, "hcp": 15, "score": 3 },
-      { "hole": 7,  "par": 5, "hcp": 1,  "score": 4 },
-      { "hole": 8,  "par": 5, "hcp": 9,  "score": 5 },
-      { "hole": 9,  "par": 3, "hcp": 18, "score": 5 },
-      { "hole": 10, "par": 5, "hcp": 2,  "score": 5 },
-      { "hole": 11, "par": 4, "hcp": 16, "score": 4 },
-      { "hole": 12, "par": 3, "hcp": 6,  "score": 4 },
-      { "hole": 13, "par": 4, "hcp": 8,  "score": 5 },
-      { "hole": 14, "par": 3, "hcp": 17, "score": 4 },
-      { "hole": 15, "par": 5, "hcp": 4,  "score": 5 },
-      { "hole": 16, "par": 3, "hcp": 14, "score": 4 },
-      { "hole": 17, "par": 4, "hcp": 12, "score": 4 },
-      { "hole": 18, "par": 5, "hcp": 10, "score": 5 }
+      {
+        "hole": 1,
+        "par": 5,
+        "hcp": 5,
+        "score": 5
+      },
+      {
+        "hole": 2,
+        "par": 4,
+        "hcp": 3,
+        "score": 5
+      },
+      {
+        "hole": 3,
+        "par": 4,
+        "hcp": 11,
+        "score": 4
+      },
+      {
+        "hole": 4,
+        "par": 3,
+        "hcp": 13,
+        "score": 4
+      },
+      {
+        "hole": 5,
+        "par": 4,
+        "hcp": 7,
+        "score": 3
+      },
+      {
+        "hole": 6,
+        "par": 3,
+        "hcp": 15,
+        "score": 3
+      },
+      {
+        "hole": 7,
+        "par": 5,
+        "hcp": 1,
+        "score": 4
+      },
+      {
+        "hole": 8,
+        "par": 5,
+        "hcp": 9,
+        "score": 5
+      },
+      {
+        "hole": 9,
+        "par": 3,
+        "hcp": 18,
+        "score": 5
+      },
+      {
+        "hole": 10,
+        "par": 5,
+        "hcp": 2,
+        "score": 5
+      },
+      {
+        "hole": 11,
+        "par": 4,
+        "hcp": 16,
+        "score": 4
+      },
+      {
+        "hole": 12,
+        "par": 3,
+        "hcp": 6,
+        "score": 4
+      },
+      {
+        "hole": 13,
+        "par": 4,
+        "hcp": 8,
+        "score": 5
+      },
+      {
+        "hole": 14,
+        "par": 3,
+        "hcp": 17,
+        "score": 4
+      },
+      {
+        "hole": 15,
+        "par": 5,
+        "hcp": 4,
+        "score": 5
+      },
+      {
+        "hole": 16,
+        "par": 3,
+        "hcp": 14,
+        "score": 4
+      },
+      {
+        "hole": 17,
+        "par": 4,
+        "hcp": 12,
+        "score": 4
+      },
+      {
+        "hole": 18,
+        "par": 5,
+        "hcp": 10,
+        "score": 5
+      }
     ],
     "stats": {
-      "fairways":   { "value": 75,   "avg": 62 },
-      "avgDrive":   { "value": 266.1, "avg": 242.8 },
+      "fairways": {
+        "value": 75,
+        "avg": 62
+      },
+      "avgDrive": {
+        "value": 266.1,
+        "avg": 242.8
+      },
       "longestDrive": 283.2,
-      "gir":        { "value": 39,   "avg": 39 },
-      "scrambling": { "value": 36,   "avg": 23 },
-      "putts":      { "value": 32,   "avg": 31 },
-      "puttsPerHole": { "value": 1.8, "avg": 1.7 }
+      "gir": {
+        "value": 39,
+        "avg": 39
+      },
+      "scrambling": {
+        "value": 36,
+        "avg": 23
+      },
+      "putts": {
+        "value": 32,
+        "avg": 31
+      },
+      "puttsPerHole": {
+        "value": 1.8,
+        "avg": 1.7
+      }
+    }
+  },
+  {
+    "id": "2026-12-04-cabot-citrus-karoo",
+    "date": "2026-12-04",
+    "course": "Cabot Citrus Farms Karoo",
+    "kind": "Simulator round, stroke play, auto 2-putts, 8 ft gimmes",
+    "note": "Played with Cam Meyer, who also shot 75. Putts aren't tracked because putts are automatic.",
+    "courseHcp": 0,
+    "holes": [
+      {
+        "hole": 1,
+        "par": 4,
+        "hcp": 9,
+        "score": 5
+      },
+      {
+        "hole": 2,
+        "par": 4,
+        "hcp": 7,
+        "score": 4
+      },
+      {
+        "hole": 3,
+        "par": 3,
+        "hcp": 1,
+        "score": 3
+      },
+      {
+        "hole": 4,
+        "par": 5,
+        "hcp": 17,
+        "score": 5
+      },
+      {
+        "hole": 5,
+        "par": 4,
+        "hcp": 5,
+        "score": 4
+      },
+      {
+        "hole": 6,
+        "par": 5,
+        "hcp": 15,
+        "score": 5
+      },
+      {
+        "hole": 7,
+        "par": 3,
+        "hcp": 13,
+        "score": 4
+      },
+      {
+        "hole": 8,
+        "par": 4,
+        "hcp": 11,
+        "score": 4
+      },
+      {
+        "hole": 9,
+        "par": 4,
+        "hcp": 3,
+        "score": 4
+      },
+      {
+        "hole": 10,
+        "par": 3,
+        "hcp": 8,
+        "score": 4
+      },
+      {
+        "hole": 11,
+        "par": 4,
+        "hcp": 14,
+        "score": 3
+      },
+      {
+        "hole": 12,
+        "par": 4,
+        "hcp": 4,
+        "score": 4
+      },
+      {
+        "hole": 13,
+        "par": 4,
+        "hcp": 2,
+        "score": 4
+      },
+      {
+        "hole": 14,
+        "par": 5,
+        "hcp": 12,
+        "score": 5
+      },
+      {
+        "hole": 15,
+        "par": 4,
+        "hcp": 16,
+        "score": 4
+      },
+      {
+        "hole": 16,
+        "par": 3,
+        "hcp": 10,
+        "score": 4
+      },
+      {
+        "hole": 17,
+        "par": 5,
+        "hcp": 18,
+        "score": 5
+      },
+      {
+        "hole": 18,
+        "par": 4,
+        "hcp": 6,
+        "score": 4
+      }
+    ],
+    "stats": {
+      "fairways": {
+        "value": 64,
+        "avg": 62
+      },
+      "avgDrive": {
+        "value": 256.8,
+        "avg": 247.5
+      },
+      "longestDrive": 277.7,
+      "gir": {
+        "value": 67,
+        "avg": 48
+      },
+      "scrambling": {
+        "value": 33,
+        "avg": 25
+      }
     }
   }
 ]

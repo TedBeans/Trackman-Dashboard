@@ -70,14 +70,17 @@ export default function RoundsPage() {
           { l: "Average drive", v: s.avgDrive.value.toFixed(1), u: "yds", avg: `${s.avgDrive.avg} yds`, extra: `Longest ${s.longestDrive} yds`, better: s.avgDrive.value > s.avgDrive.avg },
           { l: "Greens in regulation", v: `${s.gir.value}`, u: "%", avg: `${s.gir.avg}%`, better: null },
           { l: "Scrambling", v: `${s.scrambling.value}`, u: "%", avg: `${s.scrambling.avg}%`, better: s.scrambling.value > s.scrambling.avg },
-          { l: "Putts", v: `${s.putts.value}`, avg: `${s.putts.avg}`, better: s.putts.value < s.putts.avg },
-          { l: "Putts per hole", v: s.puttsPerHole.value.toFixed(1), avg: `${s.puttsPerHole.avg}`, better: s.puttsPerHole.value < s.puttsPerHole.avg },
+          ...(s.putts && s.puttsPerHole ? [
+            { l: "Putts", v: `${s.putts.value}`, avg: `${s.putts.avg}`, better: s.putts.value < s.putts.avg },
+            { l: "Putts per hole", v: s.puttsPerHole.value.toFixed(1), avg: `${s.puttsPerHole.avg}`, better: s.puttsPerHole.value < s.puttsPerHole.avg },
+          ] : []),
         ];
         return (
           <section className="panel" key={r.id}>
             <div className="panel-head">
               <h2>{r.course}</h2>
               <p className="sub">{longDate(r.date)} · {r.kind}</p>
+              {"note" in r && r.note && <p className="sub">{r.note}</p>}
             </div>
             <div className="tiles" style={{ marginBottom: 12 }}>
               <div className="tile"><div className="v">{gross}<small>{toPar(gross - par)}</small></div><div className="l">Gross score</div></div>
