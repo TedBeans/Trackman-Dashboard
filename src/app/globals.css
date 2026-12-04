@@ -267,6 +267,7 @@ circle.dmap-target { stroke-dasharray: none; }
   .club-row b { font-weight: 500; font-size: 14px; }
   .club-row[aria-current="page"] { box-shadow: none; border-color: var(--chalk); background: var(--panel-2); }
   .nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; flex-direction: row; gap: 0; background: var(--panel); border-top: 1px solid var(--line); padding: 0 4px env(safe-area-inset-bottom); }
+  html.typing .nav { display: none; }
   .nav a { flex: 1; justify-content: center; min-height: 54px; padding: 0 4px; border-radius: 0; font-size: 12.5px; text-align: center; box-shadow: none !important; }
   .nav a[aria-current="page"] { background: none; color: var(--chalk); font-weight: 600; box-shadow: inset 0 2px 0 var(--chalk) !important; }
   .main { padding: 18px 14px calc(84px + env(safe-area-inset-bottom)); }

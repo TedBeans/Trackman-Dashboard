@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   openGraph: { title: "Practice log", description: "Winter TrackMan practice, club by club.", type: "website" },
 };
 
-export const viewport: Viewport = { themeColor: "#0e0e0f" };
+export const viewport: Viewport = { themeColor: "#0e0e0f", interactiveWidget: "resizes-content" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const { clubs, dates, shots } = getData();

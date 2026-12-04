@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect } from "react";
 import ThemePicker from "./ThemePicker";
 
 type Club = { stale?: string | null; slug: string; label: string; color: string; carry: number | null; hit: number | null; off: number | null; offPct: number | null; bars: number[] };
@@ -9,6 +10,13 @@ const fmt = (iso: string) => new Date(iso + "T12:00:00").toLocaleDateString("en-
 
 export default function Rail({ clubs, dates, latest }: { clubs: Club[]; dates: string[]; latest: string }) {
   const path = usePathname();
+  // iOS slides fixed bars up the screen while the keyboard is open, so hide the tab bar during edits.
+  useEffect(() => {
+    const on = (e: Event) => { const t = e.target as HTMLElement | null; if (t && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) document.documentElement.classList.add("typing"); };
+    const off = () => document.documentElement.classList.remove("typing");
+    document.addEventListener("focusin", on); document.addEventListener("focusout", off);
+    return () => { document.removeEventListener("focusin", on); document.removeEventListener("focusout", off); };
+  }, []);
   const cur = (href: string) => (path === href || path.startsWith(href + "/") ? ({ "aria-current": "page" } as const) : {});
   return (
     <aside className="rail">
