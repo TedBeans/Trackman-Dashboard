@@ -3,7 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import ThemePicker from "./ThemePicker";
 
-type Club = { slug: string; label: string; color: string; carry: number | null; hit: number | null; off: number | null; offPct: number | null; bars: number[] };
+type Club = { stale?: string | null; slug: string; label: string; color: string; carry: number | null; hit: number | null; off: number | null; offPct: number | null; bars: number[] };
 
 const fmt = (iso: string) => new Date(iso + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" });
 
@@ -34,7 +34,7 @@ export default function Rail({ clubs, dates, latest }: { clubs: Club[]; dates: s
               <span className="dot" style={{ background: c.color }} aria-hidden />
               <div>
                 <b>{c.label}</b>
-                <small>{c.carry === null ? "no data" : `${c.carry.toFixed(0)} yds${c.hit !== null ? ` · hit ${c.hit}%` : ""}`}</small>
+                <small>{c.carry === null ? "no data" : `${c.carry.toFixed(0)} yds${c.hit !== null ? ` · hit ${c.hit}%` : ""}${c.stale ? ` · ${c.stale}` : ""}`}</small>
               </div>
               <svg width="49" height="24" aria-hidden>
                 {c.bars.map((v, k) => <rect key={k} x={k * 7} y={24 - (24 * v) / mx} width="4" height={(24 * v) / mx} rx="1" fill={c.color} fillOpacity=".85" />)}

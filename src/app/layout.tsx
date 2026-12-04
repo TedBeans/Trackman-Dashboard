@@ -17,12 +17,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   const { clubs, dates, shots } = getData();
   const latest = latestDate();
   const railClubs = clubs.map((c) => {
-    const st = clubStats(latest, c.id);
+    const day = [...dates].reverse().find((d) => shots.some((x) => x.date === d && x.club === c.id)) ?? latest;
+    const st = clubStats(day, c.id);
+    const stale = day !== latest ? new Date(day + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" }) : null;
     return {
+      stale,
       slug: c.slug, label: c.label, color: c.color,
       carry: st?.carry ?? null, hit: st?.hitPct ?? null,
       offPct: st && st.fromTarget !== null && st.target ? st.fromTarget / st.target : null, off: st?.fromTarget ?? null,
-      bars: shots.filter((x) => x.date === latest && x.club === c.id).slice(0, 7).map((x) => x.carry),
+      bars: shots.filter((x) => x.date === day && x.club === c.id).slice(0, 7).map((x) => x.carry),
     };
   });
   return (
