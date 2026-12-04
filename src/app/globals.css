@@ -1,6 +1,7 @@
 @import "@fontsource-variable/schibsted-grotesk";
 
 :root {
+  --birdie: #ef5b5b; --bogey: #7aa7f7; --double: #b48cf2;
   color-scheme: dark;
   --bg: #0e0e0f;
   --panel: #161617;
@@ -316,3 +317,13 @@ circle.dmap-target { stroke-dasharray: none; }
 .stack > *, .panel { min-width: 0; }
 .table-wrap { max-width: 100%; }
 .shell > * { min-width: 0; }
+
+/* scorecard marks */
+.mark { display: inline-flex; align-items: center; justify-content: center; min-width: 26px; height: 26px; padding: 0 2px; border: 1.5px solid transparent; font-weight: 600; font-variant-numeric: tabular-nums; }
+.scorecard { margin-top: 14px; display: grid; gap: 18px; }
+.card9 { table-layout: fixed; }
+.card9 td, .card9 th { padding: 8px 0; text-align: center; }
+.card9 .mark { min-width: 24px; height: 24px; font-size: 14px; }
+.card9 td:first-child, .card9 th:first-child { width: 42px; padding-left: 2px; text-align: left; }
+.legend { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+.legend .mark { min-width: 22px; height: 22px; margin-right: 6px; font-size: 12px; }

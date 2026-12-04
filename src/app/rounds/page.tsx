@@ -6,14 +6,32 @@ type Hole = { hole: number; par: number; hcp: number; score: number };
 const toPar = (n: number) => (n === 0 ? "E" : n > 0 ? `+${n}` : `${n}`);
 const sum = (a: number[]) => a.reduce((x, y) => x + y, 0);
 
-function cell(h: Hole) {
+// PGA-style marks: circle = under par (double circle = eagle or better), square = over par (double square = double bogey or worse).
+function Mark({ h }: { h: Hole }) {
   const d = h.score - h.par;
-  const style: React.CSSProperties = { fontWeight: 600 };
-  if (d < 0) style.color = "var(--good)";
-  else if (d >= 2) style.color = "var(--bad)";
-  else if (d === 1) style.color = "var(--text)";
-  else style.color = "var(--muted)";
-  return style;
+  const color = d < 0 ? "var(--birdie)" : d === 1 ? "var(--bogey)" : d >= 2 ? "var(--double)" : "var(--text)";
+  const label = d <= -2 ? "eagle or better" : d === -1 ? "birdie" : d === 0 ? "par" : d === 1 ? "bogey" : "double bogey or worse";
+  const ring = d !== 0;
+  const round = d < 0;
+  const dbl = d <= -2 || d >= 2;
+  return (
+    <span role="img" aria-label={`${h.score}, ${label}`} className="mark" style={{ color, borderColor: ring ? color : "transparent", borderRadius: round ? "50%" : ring ? 3 : 0, outline: dbl ? `1.5px solid ${color}` : "none", outlineOffset: 2 }}>
+      {h.score}
+    </span>
+  );
+}
+
+function Nine({ holes, label }: { holes: Hole[]; label: string }) {
+  return (
+    <table className="card9">
+      <thead><tr><th>Hole</th>{holes.map((h) => <th key={h.hole} style={{ textAlign: "center" }}>{h.hole}</th>)}<th style={{ textAlign: "center" }}>{label}</th></tr></thead>
+      <tbody>
+        <tr><td className="num-muted">Par</td>{holes.map((h) => <td key={h.hole} style={{ textAlign: "center" }} className="num-muted">{h.par}</td>)}<td style={{ textAlign: "center" }} className="num-muted">{sum(holes.map((h) => h.par))}</td></tr>
+        <tr><td className="num-muted">Hdcp</td>{holes.map((h) => <td key={h.hole} style={{ textAlign: "center" }} className="num-muted">{h.hcp}</td>)}<td /></tr>
+        <tr><td>Score</td>{holes.map((h) => <td key={h.hole} style={{ textAlign: "center" }}><Mark h={h} /></td>)}<td style={{ textAlign: "center", fontWeight: 650 }}>{sum(holes.map((h) => h.score))}</td></tr>
+      </tbody>
+    </table>
+  );
 }
 
 export default function RoundsPage() {
@@ -113,15 +131,14 @@ export default function RoundsPage() {
               })}
             </div>
             <p className="sub" style={{ fontSize: 12.5, margin: "8px 0 0" }}>Each type is 6 holes.</p>
-            <div className="table-wrap" style={{ marginTop: 14 }}>
-              <table>
-                <thead><tr><th>Hole</th>{holes.map((h) => <th key={h.hole} style={{ textAlign: "center" }}>{h.hole}</th>)}</tr></thead>
-                <tbody>
-                  <tr><td className="num-muted">Par</td>{holes.map((h) => <td key={h.hole} style={{ textAlign: "center" }} className="num-muted">{h.par}</td>)}</tr>
-                  <tr><td className="num-muted">Hdcp</td>{holes.map((h) => <td key={h.hole} style={{ textAlign: "center" }} className="num-muted">{h.hcp}</td>)}</tr>
-                  <tr><td>Score</td>{holes.map((h) => <td key={h.hole} style={{ textAlign: "center", ...cell(h) }}>{h.score}</td>)}</tr>
-                </tbody>
-              </table>
+            <div className="scorecard">
+              <Nine holes={holes.slice(0, 9)} label="Out" />
+              <Nine holes={holes.slice(9)} label="In" />
+              <p className="sub legend" style={{ fontSize: 12.5, margin: "4px 0 0" }}>
+                <span className="mark" style={{ color: "var(--birdie)", borderColor: "var(--birdie)", borderRadius: "50%" }}>3</span> birdie
+                <span className="mark" style={{ color: "var(--bogey)", borderColor: "var(--bogey)", borderRadius: 3 }}>5</span> bogey
+                <span className="mark" style={{ color: "var(--double)", borderColor: "var(--double)", borderRadius: 3, outline: "1.5px solid var(--double)", outlineOffset: 2 }}>6</span> double or worse
+              </p>
             </div>
           </section>
         );
