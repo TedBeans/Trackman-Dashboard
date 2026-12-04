@@ -1,8 +1,9 @@
 "use client";
 import { createClient } from "@supabase/supabase-js";
 
-const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+// The project URL and publishable key are meant to be public: they ship to every browser.
+// Row-level security in the database is what keeps each person's data private.
+const url = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "https://dkjxydvontvnzqcldqzk.supabase.co";
+const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? "sb_publishable_YvBaGesCnXltHL6FX1Kg1g_VBLheMZl";
 
-/** null until the two env vars are set in Vercel. The app then runs in local-only mode. */
-export const supabase = url && key ? createClient(url, key, { auth: { persistSession: true, autoRefreshToken: true } }) : null;
+export const supabase = createClient(url, key, { auth: { persistSession: true, autoRefreshToken: true } });

@@ -22,5 +22,5 @@ export function useAuth() {
     return { error: null, needsConfirm: !data.session };
   }, []);
   const signOut = useCallback(async () => { await supabase!.auth.signOut(); }, []);
-  return { configured: !!supabase, user, ready, signIn, signUp, signOut };
+  return { configured: true, user, ready, signIn, signUp, signOut };
 }
