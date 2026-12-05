@@ -138,62 +138,53 @@ export function goalProgress() {
 }
 
 /**
- * Flags the "good" shots in a set of shots for one club: carry, spin and roll-out
- * (total minus carry) must all sit near that club's own median. Self-calibrating,
- * so no hand-set targets. Fewer than 5 shots: everything counts.
+ * What makes a shot "good". Judged against that club's own median for the day, and only
+ * in the direction that hurts: a long carry is never a reason to leave a shot out.
+ *  - Every club: carry may not fall short of the median by more than carryShortPct.
+ *  - Irons, wedges and hybrids: roll-out (total minus carry) may not run past the
+ *    median roll by more than rollOverPct (and at least rollOverMin yds). Low roll is what we want.
+ *  - Driver and woods: spin may not run above the median by more than spinHighPct.
+ * Fewer than 5 shots in a day: everything counts.
  */
-export const GOOD = { carryPct: 0.08, spinPct: 0.25, rollMin: 8, rollPct: 0.6 };
-export function goodFlags(rows: Shot[]): boolean[] {
-  if (rows.length < 5) return rows.map(() => true);
-  const med = (a: number[]) => quantile(a, 0.5);
-  const mc = med(rows.map((r) => r.carry));
-  const spins = rows.map((r) => r.spin).filter((v): v is number => v !== null);
-  const ms = spins.length >= 3 ? med(spins) : null;
-  const rolls = rows.map((r) => r.total - r.carry);
-  const mr = med(rolls);
-  return rows.map((r, i) => {
-    if (Math.abs(r.carry - mc) > mc * GOOD.carryPct) return false;
-    if (ms !== null && r.spin !== null && Math.abs(r.spin - ms) > ms * GOOD.spinPct) return false;
-    if (Math.abs(rolls[i] - mr) > Math.max(GOOD.rollMin, Math.abs(mr) * GOOD.rollPct)) return false;
-    return true;
-  });
-}
-export type GoodDetail = {
-  good: boolean;
-  reasons: string[];
-};
+export const GOOD = { carryShortPct: 0.08, rollOverPct: 0.4, rollOverMin: 5, spinHighPct: 0.25 };
+export const isWood = (club: string) => /^(Driver|\d+ Wood)$/.test(club);
+
+export type GoodDetail = { good: boolean; reasons: string[] };
 export type GoodDay = {
-  few: boolean; // under 5 shots: everything counts
-  medCarry: number; carryTol: number;
-  medSpin: number | null; spinTol: number | null;
-  medRoll: number; rollTol: number;
+  few: boolean;
+  wood: boolean;
+  medCarry: number; carryFloor: number;
+  medSpin: number | null; spinCeil: number | null;
+  medRoll: number; rollCeil: number;
   shots: GoodDetail[];
 };
-/** Same rule as goodFlags, with the numbers and the reason behind each call. */
 export function goodDetail(rows: Shot[]): GoodDay {
   const med = (a: number[]) => quantile(a, 0.5);
-  if (!rows.length) return { few: true, medCarry: 0, carryTol: 0, medSpin: null, spinTol: null, medRoll: 0, rollTol: 0, shots: [] };
+  const empty: GoodDay = { few: true, wood: false, medCarry: 0, carryFloor: 0, medSpin: null, spinCeil: null, medRoll: 0, rollCeil: 0, shots: [] };
+  if (!rows.length) return empty;
+  const wood = isWood(rows[0].club);
   const mc = med(rows.map((r) => r.carry));
   const spins = rows.map((r) => r.spin).filter((v): v is number => v !== null);
   const ms = spins.length >= 3 ? med(spins) : null;
   const rolls = rows.map((r) => r.total - r.carry);
   const mr = med(rolls);
-  const carryTol = mc * GOOD.carryPct;
-  const spinTol = ms !== null ? ms * GOOD.spinPct : null;
-  const rollTol = Math.max(GOOD.rollMin, Math.abs(mr) * GOOD.rollPct);
+  const carryFloor = mc * (1 - GOOD.carryShortPct);
+  const spinCeil = ms !== null ? ms * (1 + GOOD.spinHighPct) : null;
+  const rollCeil = mr + Math.max(GOOD.rollOverMin, Math.abs(mr) * GOOD.rollOverPct);
   const few = rows.length < 5;
   const shots = rows.map((r, i): GoodDetail => {
     if (few) return { good: true, reasons: [] };
     const reasons: string[] = [];
-    const dc = r.carry - mc;
-    if (Math.abs(dc) > carryTol) reasons.push(`Carry ${Math.abs(Math.round(dc))} yds ${dc < 0 ? "short" : "long"} of the ${Math.round(mc)} median`);
-    if (ms !== null && spinTol !== null && r.spin !== null && Math.abs(r.spin - ms) > spinTol) {
-      const ds = r.spin - ms;
-      reasons.push(`Spin ${Math.abs(Math.round(ds)).toLocaleString("en-US")} rpm ${ds < 0 ? "low" : "high"} vs the ${Math.round(ms).toLocaleString("en-US")} median`);
+    if (r.carry < carryFloor) reasons.push(`Carry ${Math.round(mc - r.carry)} yds short of the ${Math.round(mc)} median`);
+    if (wood) {
+      if (spinCeil !== null && r.spin !== null && r.spin > spinCeil) reasons.push(`Spin ${Math.round(r.spin - ms!).toLocaleString("en-US")} rpm above the ${Math.round(ms!).toLocaleString("en-US")} median`);
+    } else if (rolls[i] > rollCeil) {
+      reasons.push(`Rolled out ${Math.round(rolls[i] - mr)} yds more than the ${Math.round(mr)} median`);
     }
-    const dr = rolls[i] - mr;
-    if (Math.abs(dr) > rollTol) reasons.push(`Roll-out ${Math.abs(Math.round(dr))} yds ${dr < 0 ? "less" : "more"} than the ${Math.round(mr)} median`);
     return { good: reasons.length === 0, reasons };
   });
-  return { few, medCarry: mc, carryTol, medSpin: ms, spinTol, medRoll: mr, rollTol, shots };
+  return { few, wood, medCarry: mc, carryFloor, medSpin: ms, spinCeil, medRoll: mr, rollCeil, shots };
+}
+export function goodFlags(rows: Shot[]): boolean[] {
+  return goodDetail(rows).shots.map((x) => x.good);
 }

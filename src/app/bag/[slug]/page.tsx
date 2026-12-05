@@ -43,9 +43,10 @@ export default async function BagClubPage({ params }: { params: Promise<{ slug: 
               <p className="sub">{g} of {rows.length} good.{" "}
                 {det.few
                   ? "Fewer than 5 shots, so all count as good."
-                  : <>Median carry {fmt(det.medCarry)} (good: {fmt(det.medCarry - det.carryTol)} to {fmt(det.medCarry + det.carryTol)}).{" "}
-                    {det.medSpin !== null && det.spinTol !== null ? <>Median spin {fmt(det.medSpin, 0)} (good: {fmt(det.medSpin - det.spinTol, 0)} to {fmt(det.medSpin + det.spinTol, 0)}).{" "}</> : null}
-                    Median roll {fmt(det.medRoll)} (good: within {fmt(det.rollTol)}).</>}
+                  : <>Median carry {fmt(det.medCarry)}: good if it carries {fmt(det.carryFloor)} or more.{" "}
+                    {det.wood
+                      ? det.medSpin !== null && det.spinCeil !== null ? <>Median spin {fmt(det.medSpin, 0)}: good if spin is {fmt(det.spinCeil, 0)} or less.</> : null
+                      : <>Median roll {fmt(det.medRoll)}: good if it rolls {fmt(det.rollCeil)} or less.</>}</>}
               </p>
             </div>
             <div className="table-wrap">
