@@ -8,7 +8,7 @@
   {"id": "8 Iron", "slug": "8i", "short": "8i", "label": "8 Iron", "model": "Callaway", "loft": "8i", "swatch": 7},
   {"id": "9 Iron", "slug": "9i", "short": "9i", "label": "9 Iron", "model": "Callaway", "loft": "9i", "swatch": 8},
   {"id": "Pitching Wedge", "slug": "pw", "short": "PW", "label": "Pitching Wedge", "model": "Callaway", "loft": "PW", "swatch": 9},
-  {"id": "50 Wedge", "slug": "50", "short": "50\u00b0", "label": "50\u00b0 Gap Wedge", "model": "Callaway", "loft": "50\u00b0", "swatch": 4},
+  {"id": "47 Wedge", "slug": "47", "short": "47\u00b0", "label": "47\u00b0 Gap Wedge", "model": "Callaway", "loft": "47\u00b0", "swatch": 4},
   {"id": "52 Wedge", "slug": "52", "short": "52\u00b0", "label": "52\u00b0 Wedge", "model": "", "loft": "52\u00b0", "swatch": 5},
   {"id": "58 Wedge", "slug": "58", "short": "58\u00b0", "label": "58\u00b0 Wedge", "model": "", "loft": "58\u00b0", "swatch": 6}
 ]

@@ -6,7 +6,7 @@
   { "id": "8i-hit",   "club": "8 Iron", "metric": "hit_pct",     "target": 75,  "direction": "up",   "title": "8 Iron: hit the 162 yd target",      "note": "Starting goal." },
   { "id": "9i-hit",   "club": "9 Iron", "metric": "hit_pct",     "target": 55,  "direction": "up",   "title": "9 Iron: hit the 142 yd target",      "note": "Starting goal." },
   { "id": "pw-from",  "club": "Pitching Wedge", "metric": "from_target", "target": 5, "direction": "down", "title": "Pitching wedge: within 5 yds of target", "note": "Starting goal." },
-  { "id": "50-from",  "club": "50 Wedge", "metric": "from_target", "target": 6, "direction": "down", "title": "50° wedge: within 6 yds of target", "note": "Starting goal." },
+  { "id": "47-from",  "club": "47 Wedge", "metric": "from_target", "target": 6, "direction": "down", "title": "47° wedge: within 6 yds of target", "note": "Starting goal." },
   { "id": "52-from",  "club": "52 Wedge", "metric": "from_target", "target": 5, "direction": "down", "title": "52° wedge: within 5 yds of target", "note": "Starting goal." },
   { "id": "58-from",  "club": "58 Wedge", "metric": "from_target", "target": 4, "direction": "down", "title": "58° wedge: within 4 yds of target", "note": "Starting goal." }
 ]

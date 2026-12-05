@@ -159,9 +159,9 @@
         },
         {
           "min": 20,
-          "title": "50\u00b0 wedge: 117 yd target",
+          "title": "47\u00b0 wedge: 117 yd target",
           "detail": "50 shots: 20 at 117, 15 at 105, 15 at 125.",
-          "club": "50 Wedge"
+          "club": "47 Wedge"
         },
         {
           "min": 20,
@@ -284,7 +284,7 @@
         {
           "min": 30,
           "title": "Wedge distance ladder",
-          "detail": "72 shots: 50\u00b0, 52\u00b0 and 58\u00b0, eight shots at each of three distances. Aim for a different carry on each swing length.",
+          "detail": "72 shots: 47\u00b0, 52\u00b0 and 58\u00b0, eight shots at each of three distances. Aim for a different carry on each swing length.",
           "club": "52 Wedge"
         }
       ]
