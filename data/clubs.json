@@ -1,7 +1,9 @@
 [
   {"id": "Driver", "slug": "driver", "short": "Driver", "label": "Driver", "model": "Callaway Paradym", "loft": "Dr", "swatch": 0},
+  {"id": "3 Wood", "slug": "3w", "short": "3W", "label": "3 Wood", "model": "Cobra Darkspeed", "loft": "3w", "swatch": 10},
   {"id": "4 Hybrid", "slug": "4h", "short": "4H", "label": "4 Hybrid", "model": "Callaway Rogue", "loft": "4h", "swatch": 1},
   {"id": "5 Iron", "slug": "5i", "short": "5i", "label": "5 Iron", "model": "Callaway", "loft": "5i", "swatch": 2},
+  {"id": "6 Iron", "slug": "6i", "short": "6i", "label": "6 Iron", "model": "Callaway", "loft": "6i", "swatch": 11},
   {"id": "7 Iron", "slug": "7i", "short": "7i", "label": "7 Iron", "model": "Callaway", "loft": "7i", "swatch": 3},
   {"id": "8 Iron", "slug": "8i", "short": "8i", "label": "8 Iron", "model": "Callaway", "loft": "8i", "swatch": 7},
   {"id": "9 Iron", "slug": "9i", "short": "9i", "label": "9 Iron", "model": "Callaway", "loft": "9i", "swatch": 8},

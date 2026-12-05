@@ -55,7 +55,7 @@ export type Goal = {
 
 // One color per club, in fixed order. The hex values live in globals.css as --c0..--c6 so each theme can
 // carry a palette validated against its own surface.
-const CLUB_COLORS = ["var(--c0)", "var(--c1)", "var(--c2)", "var(--c3)", "var(--c4)", "var(--c5)", "var(--c6)", "var(--c7)", "var(--c8)", "var(--c9)"];
+const CLUB_COLORS = ["var(--c0)", "var(--c1)", "var(--c2)", "var(--c3)", "var(--c4)", "var(--c5)", "var(--c6)", "var(--c7)", "var(--c8)", "var(--c9)", "var(--c10)", "var(--c11)"];
 
 const root = process.cwd();
 const read = (rel: string) => fs.readFileSync(path.join(/*turbopackIgnore: true*/ root, rel), "utf8");

@@ -19,7 +19,7 @@
   --map-stripe: rgba(255,255,255,.03);
   --map-grid: rgba(255,255,255,.10);
   --map-center: rgba(255,154,77,.45);
-  --c0: #338ced; --c1: #e76624; --c2: #00a888; --c3: #d28e05; --c4: #e24d8b; --c5: #0aac23; --c6: #9887ef; --c7: #86a81a; --c8: #1fa5bd; --c9: #e5484d;
+  --c0: #338ced; --c1: #e76624; --c2: #00a888; --c3: #d28e05; --c4: #e24d8b; --c5: #0aac23; --c6: #9887ef; --c7: #86a81a; --c8: #1fa5bd; --c9: #e5484d; --c10: #a0653c; --c11: #5b6ee1;
   --radius: 10px;
   --font: "Schibsted Grotesk Variable", "Schibsted Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 }
@@ -158,7 +158,7 @@ tbody tr:hover td { background: color-mix(in srgb, var(--panel-2) 60%, transpare
   --bg: #f4f6f9; --panel: #ffffff; --panel-2: #eceff4; --line: #e2e6ed; --line-2: #cdd3dd;
   --text: #141821; --muted: #566074; --faint: #8a93a4; --chalk: #1d4ed8; --good: #14804f; --bad: #c2392b;
   --tip: #ffffff; --map-bg: #eef3ee; --map-stripe: rgba(20,24,33,.035); --map-grid: rgba(20,24,33,.10); --map-center: rgba(29,78,216,.5);
-  --c3: #b87a00; --c6: #7f6ee0; --c7: #6f8f00; --c8: #0e8fa6; --c9: #cf3a40;
+  --c3: #b87a00; --c6: #7f6ee0; --c7: #6f8f00; --c8: #0e8fa6; --c9: #cf3a40; --c10: #8a5530; --c11: #4757c9;
 }
 :root[data-theme="daylight"] .tip { box-shadow: 0 8px 24px rgba(20,24,33,.18); }
 .chip[aria-current="page"], :root[data-theme="daylight"] .chip[aria-current="page"] { color: var(--bg); }
