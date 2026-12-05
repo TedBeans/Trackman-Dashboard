@@ -334,3 +334,9 @@ circle.dmap-target { stroke-dasharray: none; }
 .card9 td:first-child, .card9 th:first-child { width: 42px; padding-left: 2px; text-align: left; }
 .legend { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
 .legend .mark { min-width: 22px; height: 22px; margin-right: 6px; font-size: 12px; }
+
+/* bag analysis table: fit a phone without sideways scrolling */
+table.bag th, table.bag td { padding-left: 6px; padding-right: 6px; }
+table.bag th:first-child, table.bag td:first-child { padding-left: 2px; }
+table.bag td:last-child { min-width: 64px; }
+table.bag .delta { white-space: normal; }
