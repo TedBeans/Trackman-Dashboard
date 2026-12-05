@@ -22,6 +22,15 @@ export default async function ClubPage({ params }: { params: Promise<{ slug: str
   if (!meta) notFound();
 
   const clubDates = dates.filter((d) => shots.some((s) => s.date === d && s.club === meta.id));
+  if (!clubDates.length) {
+    const sm = getData().summaries.filter((x) => x.club === meta.id).slice(-1)[0];
+    return (
+      <div className="panel">
+        <h2>{meta.label}</h2>
+        <p>No per-shot data yet for this club.{sm ? ` Latest summary (${longDate(sm.date)}): ${sm.target ?? "—"} yd target, ${sm.hitPct ?? "—"}% hit, ${sm.fromTarget ?? "—"} yds from target.` : ""}</p>
+      </div>
+    );
+  }
   const date = clubDates.includes(latestDate()) ? latestDate() : clubDates[clubDates.length - 1];
   const s = clubStats(date, meta.id)!;
   const prevD = previousDate(date, meta.id);
