@@ -86,7 +86,7 @@ export default async function ClubPage({ params }: { params: Promise<{ slug: str
               <p className="sub">{dayRows.length} shots · median carry {fmt(ds.carryMedian)}</p>
             </div>
             <div className="table-wrap">
-              <table>
+              <table className="shots">
                 <thead>
                   <tr><th>Shot</th><th>Club mph</th><th>Attack°</th><th>Ball mph</th><th>Launch°</th><th>Spin rpm</th><th>Carry</th><th>Total</th><th>Apex ft</th></tr>
                 </thead>

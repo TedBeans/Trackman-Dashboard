@@ -104,6 +104,13 @@ tbody tr:hover td { background: color-mix(in srgb, var(--panel-2) 60%, transpare
 .delta.good { color: var(--good); }
 .delta.bad { color: var(--bad); }
 .num-muted { color: var(--muted); }
+/* sticky shot # column when the shots table scrolls sideways */
+table.shots th:first-child, table.shots td:first-child {
+  position: sticky; left: 0; z-index: 1; background: var(--panel);
+  padding-right: 14px; box-shadow: 1px 0 0 var(--line-2);
+}
+table.shots th:first-child { z-index: 2; }
+table.shots tbody tr:hover td:first-child { background: var(--panel-2); }
 
 /* ---------- facts + callouts ---------- */
 .facts { display: flex; flex-wrap: wrap; gap: 28px 40px; }
