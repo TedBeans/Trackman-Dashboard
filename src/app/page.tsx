@@ -1,6 +1,5 @@
 import Link from "next/link";
 import BagLadder from "@/components/BagLadder";
-import BagAnalysis from "@/components/BagAnalysis";
 import { drillPlan } from "@/lib/drills";
 import { getData } from "@/lib/data";
 import { METRICS, goalProgress, latestDate, type MetricKey } from "@/lib/stats";
@@ -63,13 +62,6 @@ export default function Today() {
         <BagLadder rows={bagRows()} />
       </section>
 
-      <section className="panel">
-        <div className="panel-head">
-          <h2>Bag analysis</h2>
-          <p className="sub">Every shot logged, and how many were good shots: carry, spin and roll-out all close to that club's norm for the day. Lowest good-shot rate first, so the top of this list is where practice pays off most.</p>
-        </div>
-        <BagAnalysis rows={bagRows()} />
-      </section>
     </div>
   );
 }

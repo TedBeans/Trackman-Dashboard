@@ -21,6 +21,6 @@ export function bagRows() {
     const mine = days.flatMap((d) => shots.filter((x) => x.date === d && x.club === c.id));
     const good = days.flatMap((d) => goodFlags(shots.filter((x) => x.date === d && x.club === c.id)));
     const s = clubStats(days[days.length - 1], c.id)!;
-    return [{ id: c.id, label: c.label, color: c.color, good, carries: mine.map((x) => x.carry), totals: mine.map((x) => x.total), target: s.target, hitPct: s.hitPct, fromTarget: s.fromTarget }];
+    return [{ id: c.id, slug: c.slug, label: c.label, color: c.color, good, carries: mine.map((x) => x.carry), totals: mine.map((x) => x.total), target: s.target, hitPct: s.hitPct, fromTarget: s.fromTarget }];
   });
 }

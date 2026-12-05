@@ -158,3 +158,42 @@ export function goodFlags(rows: Shot[]): boolean[] {
     return true;
   });
 }
+export type GoodDetail = {
+  good: boolean;
+  reasons: string[];
+};
+export type GoodDay = {
+  few: boolean; // under 5 shots: everything counts
+  medCarry: number; carryTol: number;
+  medSpin: number | null; spinTol: number | null;
+  medRoll: number; rollTol: number;
+  shots: GoodDetail[];
+};
+/** Same rule as goodFlags, with the numbers and the reason behind each call. */
+export function goodDetail(rows: Shot[]): GoodDay {
+  const med = (a: number[]) => quantile(a, 0.5);
+  if (!rows.length) return { few: true, medCarry: 0, carryTol: 0, medSpin: null, spinTol: null, medRoll: 0, rollTol: 0, shots: [] };
+  const mc = med(rows.map((r) => r.carry));
+  const spins = rows.map((r) => r.spin).filter((v): v is number => v !== null);
+  const ms = spins.length >= 3 ? med(spins) : null;
+  const rolls = rows.map((r) => r.total - r.carry);
+  const mr = med(rolls);
+  const carryTol = mc * GOOD.carryPct;
+  const spinTol = ms !== null ? ms * GOOD.spinPct : null;
+  const rollTol = Math.max(GOOD.rollMin, Math.abs(mr) * GOOD.rollPct);
+  const few = rows.length < 5;
+  const shots = rows.map((r, i): GoodDetail => {
+    if (few) return { good: true, reasons: [] };
+    const reasons: string[] = [];
+    const dc = r.carry - mc;
+    if (Math.abs(dc) > carryTol) reasons.push(`Carry ${Math.abs(Math.round(dc))} yds ${dc < 0 ? "short" : "long"} of the ${Math.round(mc)} median`);
+    if (ms !== null && spinTol !== null && r.spin !== null && Math.abs(r.spin - ms) > spinTol) {
+      const ds = r.spin - ms;
+      reasons.push(`Spin ${Math.abs(Math.round(ds)).toLocaleString("en-US")} rpm ${ds < 0 ? "low" : "high"} vs the ${Math.round(ms).toLocaleString("en-US")} median`);
+    }
+    const dr = rolls[i] - mr;
+    if (Math.abs(dr) > rollTol) reasons.push(`Roll-out ${Math.abs(Math.round(dr))} yds ${dr < 0 ? "less" : "more"} than the ${Math.round(mr)} median`);
+    return { good: reasons.length === 0, reasons };
+  });
+  return { few, medCarry: mc, carryTol, medSpin: ms, spinTol, medRoll: mr, rollTol, shots };
+}

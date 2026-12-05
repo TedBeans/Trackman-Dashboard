@@ -1,4 +1,6 @@
-type Row = { id: string; label: string; color: string; good: boolean[] };
+import Link from "next/link";
+
+type Row = { id: string; slug: string; label: string; color: string; good: boolean[] };
 
 /** Shots hit and good-shot rate for every club, weakest first. */
 export default function BagAnalysis({ rows }: { rows: Row[] }) {
@@ -6,7 +8,7 @@ export default function BagAnalysis({ rows }: { rows: Row[] }) {
     .map((r) => {
       const n = r.good.length;
       const g = r.good.filter(Boolean).length;
-      return { id: r.id, label: r.label, color: r.color, n, g, pct: n ? g / n : 0 };
+      return { id: r.id, slug: r.slug, label: r.label, color: r.color, n, g, pct: n ? g / n : 0 };
     })
     .sort((a, b) => a.pct - b.pct);
   const total = data.reduce((s, d) => s + d.n, 0);
@@ -33,7 +35,7 @@ export default function BagAnalysis({ rows }: { rows: Row[] }) {
                 <td>
                   <div className="club-cell">
                     <span style={{ width: 9, height: 9, borderRadius: 99, background: d.color, display: "inline-block" }} />
-                    {d.label}
+                    <Link href={`/bag/${d.slug}`} style={{ textDecoration: "underline", textUnderlineOffset: 3 }}>{d.label}</Link>
                   </div>
                   {focus.has(d.id) && <span className="delta bad">Needs the most work</span>}
                   {d.n < 15 && <span className="delta">Only {d.n} shots so far</span>}
